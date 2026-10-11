@@ -4753,7 +4753,7 @@
         <button type="button" data-retro-action="cases">案件檔案</button>
         <button type="button" data-retro-action="sound">音效</button>
         <button type="button" data-retro-action="handbook">手法圖鑑</button>
-        <button id="study-recovery-open" class="hidden" type="button">資料備援</button>
+        <button id="study-options-open" class="hidden" type="button">研究選項</button>
       </nav>
 
       <aside id="retro-desktop-shortcuts" class="retro-desktop-shortcuts" aria-label="桌面快捷功能">
@@ -5269,10 +5269,21 @@
       <section id="withdrawn-view" class="view hidden">
         <div class="scroll-area">
           <header class="guide-hero fade-in"><div class="hero-badge">止</div><p class="hero-kicker">已撤回研究同意</p><h1 id="withdrawn-title" class="hero-title" tabindex="-1">你已停止參與本研究</h1></header>
-          <div class="card"><p class="end-body">本參與者與場次的既有及之後到達紀錄會標記為不納入分析。若需確認後續處理，請依研究同意說明中的聯絡方式洽詢研究人員。</p><p id="withdrawn-contact" class="end-body"></p></div>
-          <div class="card"><h2>撤回資料交付</h2><p class="end-body">撤回要求也需要送達研究端點，才能更新遠端資料標記。請由施測者確認狀態。</p><button class="btn-secondary" type="button" data-study-recovery>匯出本場 JSON／重試上傳</button><button class="btn-secondary" type="button" data-study-next>準備下一位參與者</button></div>
+          <div class="card"><p id="withdrawn-code" class="end-body"></p><p class="end-body">本頁已停止遊戲，也不再提供後測。撤回要求送達後，本參與者與場次的遊戲紀錄會標記為不納入分析。前測與後測回覆不會由遊戲自動排除，請告知現場研究者，依受試者代碼另行處理。</p><p id="withdrawn-contact" class="end-body"></p></div>
+          <div class="card"><h2>撤回資料交付</h2><p id="withdrawn-delivery-status" class="upload-status" role="status" aria-live="polite">撤回要求尚未確認送達；請保留此頁並由施測者確認。</p><button class="btn-secondary" type="button" data-study-recovery>匯出本場 JSON／重試上傳</button><button class="btn-secondary" type="button" data-study-next>準備下一位參與者</button></div>
         </div>
       </section>
+
+      <div id="study-options-dialog" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="study-options-title">
+        <div class="inspect-sheet">
+          <div class="inspect-head"><span id="study-options-title">研究選項</span><button id="study-options-close" class="sheet-close" type="button">返回</button></div>
+          <p class="end-body">需要提早結束或撤回時，請選擇下列操作；接著仍會要求確認。取消會回到原本的遊戲。</p>
+          <button id="study-interrupt" class="btn-secondary" type="button">結束本次遊戲，保留研究同意</button>
+          <button id="study-withdraw" class="btn-secondary" type="button">我要撤回研究同意</button>
+          <p id="study-options-status" class="end-body" role="status" aria-live="polite"></p>
+          <button id="study-recovery-open" class="btn-secondary" type="button">資料備援</button>
+        </div>
+      </div>
 
       <div id="study-recovery-dialog" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="study-recovery-title">
         <div class="inspect-sheet">
@@ -8670,6 +8681,8 @@
         return { ...recorded, eligible: true, handoff };
       }
       function interruptStudyCore(state, options = {}) {
+        const existing = options.repository?.list().find(event => event.eventType === 'interruption');
+        if (existing) return { ok: true, duplicate: true, event: existing, persistent: existing.storage?.persistent !== false, lifecycleState: 'interrupted', handoff: buildPosttestHandoffUrl(options.context, 'interrupted', options.protocol), deliveryPromise: Promise.resolve({ duplicate: true }) };
         const completed = [...new Set(state.completedScenarioOrder || [])];
         const recorded = recordLifecycleEvent('interruption', {
           status: 'interrupted', reason: state.reason || 'participant_exit',
@@ -8682,6 +8695,8 @@
         return { ...recorded, lifecycleState: 'interrupted', handoff: buildPosttestHandoffUrl(options.context, 'interrupted', options.protocol) };
       }
       function confirmWithdrawalCore(state, options = {}) {
+        const existing = options.repository?.list().find(event => event.eventType === 'withdrawal');
+        if (existing) return { ok: true, duplicate: true, event: existing, persistent: existing.storage?.persistent !== false, lifecycleState: 'withdrawn', handoff: null, deliveryPromise: Promise.resolve({ duplicate: true }) };
         const uuid = options.uuid || (() => `event_${Math.random().toString(36).slice(2)}`);
         const eventId = state.withdrawalEventId || uuid();
         let lifecycleRunId = state.lifecycleRunId || uuid();
@@ -8875,6 +8890,7 @@
     let v46Repository = null;
     let v46Delivery = null;
     let lifecycleState = 'active';
+    let studyExitBusy = false;
     let validatedFormalContext = null;
     let lastFinalStageRunId = '';
 
@@ -9195,7 +9211,7 @@
     function refreshLifecycleDeliveryTexts() {
       [['posttest-status', 'posttest-link', 'posttest-fallback'], ['interrupted-delivery-status', 'interrupted-posttest-link', 'interrupted-fallback']].forEach(([statusId, linkId, fallbackId]) => {
         const link = document.getElementById(linkId);
-        if (!usesPosttestHandoff()) {
+        if (lifecycleState === 'withdrawn' || !usesPosttestHandoff()) {
           link?.classList.add('hidden');
           link?.removeAttribute('href');
           document.getElementById(fallbackId)?.classList.add('hidden');
@@ -9211,6 +9227,7 @@
       });
       const summary = document.getElementById('summary-upload-status');
       if (summary && summary.textContent) summary.textContent = lifecycleDeliveryText();
+      refreshWithdrawalDeliveryStatus();
     }
 
     function updateUploadStatus() {
@@ -9253,6 +9270,7 @@
 
     function refreshOperatorRecoveryControls() {
       const formal = APP_CONFIG.mode === 'study';
+      refreshStudyExitControls();
       const menu = document.getElementById('study-recovery-open');
       menu?.classList.toggle('hidden', !formal);
       document.querySelectorAll('[data-study-recovery], [data-study-next]').forEach(button => button.classList.toggle('hidden', !formal));
@@ -10097,6 +10115,7 @@
     }
 
     function setView(viewId) {
+      if (APP_CONFIG.mode === 'study' && ['interrupted', 'withdrawn'].includes(lifecycleState)) viewId = `${lifecycleState}-view`;
       stopVoicePlayback();
       if (viewId !== 'playing-view' && document.documentElement.dataset.retroScreen === 'playing-view') {
         nodeRenderGeneration += 1;
@@ -10489,6 +10508,7 @@
       'confirm-165': { focus: 'modal-cancel-btn', close: () => close165Modal() },
       'call-165': { focus: 'call165-done', close: null },
       'study-recovery-dialog': { focus: 'study-recovery-export', close: () => closeStudyRecovery() },
+      'study-options-dialog': { focus: 'study-options-close', close: () => closeStudyOptions() },
       'game-guide-dialog': { focus: 'game-guide-close', close: () => closeGameGuideDialog() },
       'retro-confirm': { focus: 'retro-confirm-cancel', close: () => retroConfirmResolve?.(false) }
     };
@@ -10501,6 +10521,21 @@
         .filter(el => !el.disabled && el.tabIndex >= 0 && el.getClientRects().length);
     }
 
+    function syncDialogStack() {
+      const open = dialogOpenOrder.map(id => document.getElementById(id))
+        .filter(el => el && !el.classList.contains('hidden'));
+      Object.keys(DIALOGS).forEach(id => {
+        const dialog = document.getElementById(id);
+        if (!dialog) return;
+        const index = open.indexOf(dialog);
+        // DOM 順序不代表開啟順序：後開的確認框／資料備援必須可點擊。
+        dialog.style.zIndex = index < 0 ? '' : String(161 + index);
+        dialog.inert = index >= 0 && index < open.length - 1;
+      });
+      document.querySelectorAll('#retro-menu-bar, #retro-desktop-shortcuts, #retro-taskbar')
+        .forEach(el => { el.inert = open.length > 0; });
+    }
+
     function onDialogOpened(id) {
       const el = document.getElementById(id);
       if (!el || el.classList.contains('hidden')) return;
@@ -10510,6 +10545,7 @@
         dialogReturnScroll[id] = flow ? flow.scrollTop : null;
         dialogOpenOrder.push(id);
       }
+      syncDialogStack();
       pauseDecisionTimer('dialog');
       const preferred = document.getElementById(DIALOGS[id]?.focus || '');
       const target = (preferred && preferred.getClientRects().length) ? preferred : focusableIn(el)[0];
@@ -10520,6 +10556,7 @@
       const index = dialogOpenOrder.indexOf(id);
       if (index < 0) return;
       dialogOpenOrder.splice(index, 1);
+      syncDialogStack();
       const open = dialogOpenOrder.filter(openId => !document.getElementById(openId)?.classList.contains('hidden'));
       if (!open.length) resumeDecisionTimer('dialog');
       const top = open.length ? document.getElementById(open[open.length - 1]) : null;
@@ -10643,6 +10680,7 @@
     }
 
     function completeStudyIfEligible() {
+      if (APP_CONFIG.mode === 'study' && ['interrupted', 'withdrawn'].includes(lifecycleState)) return { ok: false, eligible: false, code: 'study_session_ended' };
       const result = V46_DATA_CORE.completeStudyIfEligible({
         completedScenarioOrder: completedScenarioOrder(),
         finalStageRunId: lastFinalStageRunId || currentRunId
@@ -10685,8 +10723,9 @@
       const handoff = buildPosttestHandoffUrl(state);
       if (!handoff.ok || lifecycleState === 'withdrawn') {
         link?.classList.add('hidden');
+        link?.removeAttribute('href');
         if (status) status.textContent = `固定後測設定無效（${handoff.code || 'withdrawn'}）；請聯絡現場施測者。`;
-        return handoff;
+        return lifecycleState === 'withdrawn' ? { ok: false, code: 'withdrawn' } : handoff;
       }
       link.href = handoff.url;
       link.classList.remove('hidden');
@@ -10697,20 +10736,123 @@
     }
 
     async function interruptStudy(reason = 'participant_exit') {
+      if (['completed', 'withdrawn'].includes(lifecycleState)) return { ok: false, code: 'study_session_ended' };
       const result = V46_DATA_CORE.interruptStudy({
         reason, interruptedRunId: currentRunId || makeRunId(), scenarioType: selectedScenarioType || null,
         currentNodeId: currentNodeId || '', completedScenarioOrder: completedScenarioOrder()
       }, lifecycleOptions());
+      if (!result.ok || !result.event) return result;
       lifecycleState = 'interrupted';
-      stopRingtone();
-      stopTimer();
-      clearActiveRun();
+      stopStudyRun();
       document.getElementById('interrupted-code').textContent = `受試者代碼：${studyIdentity.participantId || APP_CONFIG.participantId}`;
       document.getElementById('interrupted-progress').textContent = `已完成 ${completedScenarioOrder().length}/${SCENARIO_ORDER.length} 通。研究同意仍保留。`;
       setView('interrupted-view');
       renderHandoff('interrupted');
       document.getElementById('interrupted-title').focus();
       return result;
+    }
+
+    function refreshStudyExitControls() {
+      const formal = APP_CONFIG.mode === 'study';
+      const ready = formal && Boolean(studyIdentity.participantId && studyIdentity.consentAt);
+      const menu = document.getElementById('study-options-open');
+      menu?.classList.toggle('hidden', !formal);
+      if (menu) menu.disabled = !ready;
+      const interrupt = document.getElementById('study-interrupt');
+      const withdraw = document.getElementById('study-withdraw');
+      interrupt?.classList.toggle('hidden', !ready || lifecycleState !== 'active');
+      withdraw?.classList.toggle('hidden', !ready || lifecycleState === 'withdrawn');
+      if (interrupt) interrupt.disabled = studyExitBusy;
+      if (withdraw) withdraw.disabled = studyExitBusy;
+      const status = document.getElementById('study-options-status');
+      if (status) status.textContent = lifecycleState === 'withdrawn'
+        ? '本場已撤回，可透過資料備援確認撤回要求是否送達。'
+        : lifecycleState === 'interrupted' ? '本次遊戲已結束；你仍可撤回研究同意或使用資料備援。'
+        : lifecycleState === 'completed' ? '本次遊戲已完成；你仍可撤回研究同意或使用資料備援。' : '';
+    }
+
+    function openStudyOptions() {
+      if (APP_CONFIG.mode !== 'study' || !studyIdentity.participantId || !studyIdentity.consentAt || studyExitBusy) return;
+      refreshStudyExitControls();
+      document.getElementById('study-options-dialog').classList.remove('hidden');
+      onDialogOpened('study-options-dialog');
+    }
+
+    function closeStudyOptions() {
+      document.getElementById('study-options-dialog').classList.add('hidden');
+      onDialogClosed('study-options-dialog');
+    }
+
+    async function requestStudyExit(kind) {
+      if (APP_CONFIG.mode !== 'study' || !studyIdentity.participantId || !studyIdentity.consentAt || studyExitBusy) return { ok: false, code: 'study_exit_unavailable' };
+      if (!['interruption', 'withdrawal'].includes(kind) || lifecycleState === 'withdrawn' || (kind === 'interruption' && lifecycleState !== 'active')) return { ok: false, code: 'study_session_ended' };
+      studyExitBusy = true;
+      pauseDecisionTimer('study-exit');
+      refreshStudyExitControls();
+      try {
+        const withdrawing = kind === 'withdrawal';
+        const confirmed = await retroConfirm(withdrawing
+          ? '確定撤回研究同意？確認後會停止本場遊戲，不再提供後測。撤回要求送達後會排除本場遊戲紀錄；前後測回覆需告知現場研究者，按代碼另行處理。'
+          : '確定提早結束本次遊戲並保留研究同意？確認後不能續玩本場，但可前往後測；已完成的成績與待送紀錄會保留。',
+        { title: withdrawing ? '確認撤回研究同意' : '確認結束本次遊戲', ok: withdrawing ? '確認撤回' : '結束並前往後測', cancel: '取消，返回原頁', icon: '！' });
+        if (!confirmed) { closeStudyOptions(); return { ok: false, code: 'study_exit_cancelled' }; }
+        if (lifecycleState === 'withdrawn' || (!withdrawing && lifecycleState !== 'active')) return { ok: false, code: 'study_session_ended' };
+        const result = withdrawing ? confirmStudyWithdrawal() : await interruptStudy();
+        if (result.ok) closeStudyOptions();
+        else document.getElementById('study-options-status').textContent = '本場尚未結束，請保留此頁並通知施測者。';
+        return result;
+      } finally {
+        studyExitBusy = false;
+        refreshStudyExitControls();
+        resumeDecisionTimer('study-exit');
+      }
+    }
+
+    function stopStudyRun() {
+      nodeRenderGeneration += 1;
+      skipWaitResolve?.();
+      stopVoicePlayback();
+      stopRingtone();
+      stopTimer();
+      timerPauseReasons.add('study-ended');
+      isTransitioning = true;
+      clearActiveRun();
+    }
+
+    function confirmStudyWithdrawal() {
+      const options = lifecycleOptions();
+      const stageRunIds = [...new Set([currentRunId, lastFinalStageRunId, ...options.repository.list().map(event => event.runId)].filter(Boolean))];
+      const result = V46_DATA_CORE.confirmWithdrawal({ priorLifecycleState: lifecycleState, stageRunIds }, options);
+      if (!result.ok || !result.event) return result;
+      lifecycleState = 'withdrawn';
+      stopStudyRun();
+      ['posttest-link', 'interrupted-posttest-link'].forEach(id => {
+        const link = document.getElementById(id);
+        link?.classList.add('hidden');
+        link?.removeAttribute('href');
+      });
+      showWithdrawnStudy();
+      updateUploadStatus();
+      return result;
+    }
+
+    function refreshWithdrawalDeliveryStatus() {
+      const status = document.getElementById('withdrawn-delivery-status');
+      if (!status || lifecycleState !== 'withdrawn') return;
+      if (APP_CONFIG.qa) { status.textContent = 'QA 撤回畫面模擬，未傳送正式研究端點。'; return; }
+      const event = ensureV46Repository().list().find(item => item.eventType === 'withdrawal');
+      const confirmed = event?.delivery.state === 'confirmed';
+      status.textContent = confirmed && event.delivery.ack?.analysisExcluded === true
+        ? '遊戲資料撤回要求已確認送達；本場遊戲紀錄已標記為不納入分析。前後測回覆仍請研究者按代碼另行處理。'
+        : confirmed ? '撤回要求已收到回覆，但尚未確認遊戲資料的排除標記。請通知現場研究者檢查；前後測回覆也需另行處理。'
+        : '撤回要求已保留在本機，尚未確認遠端排除。請保留此頁，透過資料備援匯出 JSON／重試上傳，並通知研究者按代碼處理前後測回覆。';
+    }
+
+    function showWithdrawnStudy() {
+      document.getElementById('withdrawn-code').textContent = `受試者代碼：${studyIdentity.participantId || APP_CONFIG.participantId}`;
+      setView('withdrawn-view');
+      refreshWithdrawalDeliveryStatus();
+      document.getElementById('withdrawn-title').focus();
     }
 
     function saveOptionalReflection(answer) {
@@ -10763,8 +10905,9 @@
       const withdrawn = records.find(item => item.eventType === 'withdrawal');
       if (withdrawn) {
         lifecycleState = 'withdrawn';
-        setView('withdrawn-view');
-        document.getElementById('withdrawn-title').focus();
+        stopStudyRun();
+        ['posttest-link', 'interrupted-posttest-link'].forEach(id => document.getElementById(id)?.removeAttribute('href'));
+        showWithdrawnStudy();
         return true;
       }
       const completed = records.find(item => item.eventType === 'completion' && item.payload?.completionScope === 'study');
@@ -10777,6 +10920,7 @@
       const interrupted = records.find(item => item.eventType === 'interruption');
       if (interrupted) {
         lifecycleState = 'interrupted';
+        stopStudyRun();
         document.getElementById('interrupted-code').textContent = `受試者代碼：${studyIdentity.participantId}`;
         document.getElementById('interrupted-progress').textContent = `已完成 ${interrupted.payload.completedStageCount}/${SCENARIO_ORDER.length} 通。研究同意仍保留。`;
         setView('interrupted-view');
@@ -10879,6 +11023,7 @@
     }
 
     function startGame(scenarioType, options = {}) {
+      if (APP_CONFIG.mode === 'study' && ['interrupted', 'withdrawn'].includes(lifecycleState)) return;
       const scenario = SCENARIOS[scenarioType];
       if (!scenario || !STORY[scenario.startNode] || !isScenarioUnlocked(scenarioType) || (APP_CONFIG.mode === 'study' && progressState.completed[scenarioType] && !options.retry)) {
         showScenarioSelect();
@@ -11484,6 +11629,7 @@
     }
 
     async function renderNode(nodeId, restoredTiming = null) {
+      if (APP_CONFIG.mode === 'study' && ['interrupted', 'withdrawn'].includes(lifecycleState)) return;
       const generation = ++nodeRenderGeneration;
       stopVoicePlayback();
       stopTimer();
@@ -12481,6 +12627,7 @@
 
     function canUseRetroNavigation() {
       if (APP_CONFIG.mode !== 'study') return true;
+      if (['interrupted', 'withdrawn'].includes(lifecycleState)) return false;
       if (!studyIdentity.participantId || !studyIdentity.consentAt) { setView('participant-view'); return false; }
       if (['call-view', 'playing-view'].includes(document.documentElement.dataset.retroScreen)) return false;
       return true;
@@ -12549,6 +12696,10 @@
       document.querySelectorAll('[data-study-next]').forEach(button => button.addEventListener('click', prepareSharedDeviceHandoff));
       document.querySelectorAll('[data-study-recovery]').forEach(button => button.addEventListener('click', openStudyRecovery));
       document.getElementById('study-recovery-open').addEventListener('click', openStudyRecovery);
+      document.getElementById('study-options-open').addEventListener('click', openStudyOptions);
+      document.getElementById('study-options-close').addEventListener('click', closeStudyOptions);
+      document.getElementById('study-interrupt').addEventListener('click', () => { void requestStudyExit('interruption'); });
+      document.getElementById('study-withdraw').addEventListener('click', () => { void requestStudyExit('withdrawal'); });
       document.getElementById('study-recovery-close').addEventListener('click', closeStudyRecovery);
       document.getElementById('study-recovery-export').addEventListener('click', exportResearchData);
       document.getElementById('study-recovery-retry').addEventListener('click', retryStudyRecovery);
