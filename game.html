@@ -8728,7 +8728,7 @@
         const records = repository?.list() || [];
         const pending = records.filter(item => item.delivery.state !== 'confirmed').length;
         if (safeStorage?.persistent === false && pending) return { ok: false, code: 'volatile_events_require_ack', pending };
-        const keys = [`${scope}:active-run`, `${scope}:current-view`, 'midnight-study-assignment-v1', 'midnight-study-pretest-opened-v1', 'midnight-study-pretest-done-v1', entryIndexKey].filter(Boolean);
+        const keys = [`${scope}:active-run`, `${scope}:current-view`, 'midnight-study-assignment-20261222', 'midnight-study-pretest-opened-20261222', 'midnight-study-pretest-done-20261222', entryIndexKey].filter(Boolean);
         const cleared = keys.map(key => ({ key, result: safeStorage?.remove(key) }));
         if (cleared.some(item => !item.result?.ok)) return { ok: false, code: 'handoff_storage_cleanup_failed', cleared, pending };
         const eventsPreserved = JSON.stringify(records) === JSON.stringify(repository?.list() || []);
@@ -8740,8 +8740,8 @@
         const urlGroup = String(params?.get?.('group') || '').trim();
         let stored = null;
         let pretestDone = false;
-        try { stored = JSON.parse(storage?.getItem('midnight-study-assignment-v1') || 'null'); } catch (error) { stored = null; }
-        try { pretestDone = storage?.getItem('midnight-study-pretest-done-v1') === 'yes'; } catch (error) { pretestDone = false; }
+        try { stored = JSON.parse(storage?.getItem('midnight-study-assignment-20261222') || 'null'); } catch (error) { stored = null; }
+        try { pretestDone = storage?.getItem('midnight-study-pretest-done-20261222') === 'yes'; } catch (error) { pretestDone = false; }
         if (!stored || typeof stored.participantCode !== 'string' || !['game', 'video'].includes(stored.group)) return { participantCode: '', group: '', source: 'none' };
         if (!pretestDone) return { participantCode: '', group: '', source: 'pretest_pending' };
         const participantCode = stored.participantCode.trim().toUpperCase();

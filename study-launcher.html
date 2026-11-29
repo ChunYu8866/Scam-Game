@@ -30,7 +30,7 @@
 <body>
   <main>
     <h1>防詐學習研究</h1>
-    <p class="lead">請先記下受試者代碼並完成前測。系統已自動為你分組，送出前測後才會顯示組別，再依組別進入遊戲或影片。全程請使用同一個瀏覽器。</p>
+    <p class="lead">請先記下受試者代碼並完成前測。全班完成前測、研究者鎖定名單後，這裡會顯示你的組別及活動入口。全程請使用同一個瀏覽器。</p>
 
     <section id="assignment" class="hidden" aria-live="polite">
       <div class="code-row">
@@ -57,7 +57,7 @@
   /* STUDY_LAUNCHER_CORE_START */
   const STUDY_LAUNCHER_CORE = Object.freeze({
     alphabet: '23456789ABCDEFGHJKLMNPQRSTUVWXYZ',
-    storageKey: 'midnight-study-assignment-v1',
+    storageKey: 'midnight-study-assignment-20261222',
     unassignedLabel: '未分組',
     normalizeGroup(value) {
       if (value === 'game' || value === 'video') return value;
@@ -102,10 +102,11 @@
       return next;
     },
     parseAssignment(response) {
+      if (response && ['waiting_for_roster', 'not_on_roster'].includes(response.status)) return { status: response.status, group: null };
       if (response && response.ok === true && response.status === 'assigned' && ['game', 'video'].includes(response.group)) return { status: 'assigned', group: response.group };
       return { status: 'error', group: null };
     },
-    // 前測永遠帶「未分組」：組別在掃碼時已分好，但要等送出前測才揭露。
+    // 前測用中性代碼，分派在全體前測完成且名單鎖定後進行。
     buildPretestUrl(config, assignment) {
       return this.buildPrefilledUrl(config.pretestUrl, config.pretestEntryMap, { participantCode: assignment.participantCode, group: null });
     },
@@ -136,8 +137,8 @@
     gameUrl: './game.html',
     videoUrl: './video-intervention.html'
   });
-  const PRETEST_OPENED_KEY = 'midnight-study-pretest-opened-v1';
-  const PRETEST_DONE_KEY = 'midnight-study-pretest-done-v1';
+  const PRETEST_OPENED_KEY = 'midnight-study-pretest-opened-20261222';
+  const PRETEST_DONE_KEY = 'midnight-study-pretest-done-20261222';
 
   (function init() {
     const el = id => document.getElementById(id);
@@ -172,7 +173,7 @@
         if (!assignment.group) {
           reopen.classList.remove('hidden');
           status.className = 'notice waiting';
-          status.textContent = '系統分組中，請稍候幾秒（請保持網路連線）。';
+          status.textContent = '請等候全班完成前測。研究者鎖定名單後，這裡會顯示你的組別。';
           return;
         }
         el('group-label').textContent = assignment.group === 'game' ? '遊戲組' : '影片組';
@@ -198,14 +199,14 @@
       status.textContent = '前測會在新分頁開啟。送出後請回到本頁。';
     }
 
-    // 掃碼當下就向伺服器取得組別（依區組亂數序列），先存起來，送出前測後才顯示。
+    // 確認已送出前測後，只查詢研究者鎖定的正式分派名單。
     async function requestAssignment() {
       assignTimer = null;
       const controller = typeof AbortController === 'function' ? new AbortController() : null;
       const timer = controller ? setTimeout(() => controller.abort(), 15000) : null;
       let result = { status: 'error', group: null };
       try {
-        const url = `${LAUNCH_CONFIG.allocationEndpoint}?action=assign&code=${encodeURIComponent(assignment.participantCode)}&t=${Date.now()}`;
+        const url = `${LAUNCH_CONFIG.allocationEndpoint}?action=formalGroup&code=${encodeURIComponent(assignment.participantCode)}&t=${Date.now()}`;
         const response = await fetch(url, { cache: 'no-store', signal: controller?.signal });
         result = STUDY_LAUNCHER_CORE.parseAssignment(response.ok ? await response.json() : null);
       } catch (error) {
@@ -218,7 +219,14 @@
         catch (error) { showError(error.message); }
         return;
       }
-      assignTimer = setTimeout(requestAssignment, 5000 + Math.floor(Math.random() * 3000));
+      if (result.status === 'not_on_roster') {
+        status.textContent = '這個代碼不在正式分派名單，請向研究人員出示受試者代碼。';
+        return;
+      }
+      status.textContent = result.status === 'waiting_for_roster'
+        ? '請等候全班完成前測。研究者鎖定名單後，這裡會顯示你的組別。'
+        : '尚未連上分派系統，將自動重試。請保持網路連線。';
+      assignTimer = setTimeout(requestAssignment, 15000 + Math.floor(Math.random() * 10000));
     }
 
     try {
@@ -228,11 +236,16 @@
       });
       action.addEventListener('click', () => { if (!flag(PRETEST_DONE_KEY)) { setFlag(PRETEST_OPENED_KEY); setTimeout(render, 300); } });
       reopen.addEventListener('click', () => setFlag(PRETEST_OPENED_KEY));
-      doneButton.addEventListener('click', () => { setFlag(PRETEST_DONE_KEY); render(); });
+      doneButton.addEventListener('click', () => {
+        if (flag(PRETEST_DONE_KEY)) return;
+        setFlag(PRETEST_DONE_KEY);
+        render();
+        if (!assignment.group) requestAssignment();
+      });
       render();
       el('assignment').classList.remove('hidden');
-      // 錯開第一次請求（0–4 秒），避免整班同時掃碼時瞬間湧入伺服器。
-      if (!assignment.group) assignTimer = setTimeout(requestAssignment, Math.floor(Math.random() * 4000));
+      // 已送出前測的學生重新開啟頁面後，恢復等候分派。
+      if (flag(PRETEST_DONE_KEY) && !assignment.group) assignTimer = setTimeout(requestAssignment, Math.floor(Math.random() * 4000));
     } catch (error) {
       showError(error.message);
     }

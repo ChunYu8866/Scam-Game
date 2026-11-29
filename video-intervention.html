@@ -74,8 +74,8 @@
       let stored = null;
       let pretestDone = false;
       try {
-        stored = JSON.parse(storage.getItem('midnight-study-assignment-v1') || 'null');
-        pretestDone = storage.getItem('midnight-study-pretest-done-v1') === 'yes';
+        stored = JSON.parse(storage.getItem('midnight-study-assignment-20261222') || 'null');
+        pretestDone = storage.getItem('midnight-study-pretest-done-20261222') === 'yes';
       } catch (error) { stored = null; }
       if (!stored || !stored.participantCode || !stored.group) throw new Error('missing_assignment');
       if (!pretestDone) throw new Error('pretest_pending');
