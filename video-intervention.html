@@ -28,12 +28,159 @@
     .notice { padding:14px 16px; border-radius:12px; background:#fff7df; color:#5d4300; line-height:1.6; }
     .error { background:#ffebeb; color:#842323; }
     .hidden { display:none; }
+    /* SLIDES_CSS_START */
+    /* 自學簡報：開放式排版，以留白、對齊、字號、細分割線與「有意義的色塊」分出層級。
+       色塊一律直角、無陰影、無漸層、無側邊色條，每一種顏色都代表一種內容：
+       頁首實心色塊＝所屬單元；灰底＝遊戲情境；紅底＝警訊；綠底＝正確做法；紫底＝重點與法律說明；
+       字句紅色底色＝對話裡的警訊；表頭灰底＝表格欄名；紅色實心列＝後果或判斷結果；由淺到深的紅底＝風險一步步升高。 */
+    main.reading { border:0; border-radius:0; box-shadow:none; }
+    body:has(main.reading) { background:#fff; }
+    main.reading .progress { display:none; }
+    main.reading .notice { margin:0; padding:12px 0; border-radius:0; background:none; border-top:0; border-bottom:1px solid #d1d5db; color:#374151; }
+    main.reading .notice.error { color:#991b1b; }
+    main.reading #posttest { border-radius:0; }
+    .slides { margin:4px 0 24px; color:#111827; }
+    .slides.hidden { display:none; }
+    .slides-bar { position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0; background:#fff; border-bottom:1px solid #d1d5db; }
+    .slides-heading p { margin:0; }
+    .slide-unit { font-size:13px; color:#4b5563; }
+    .slide-counter { font-size:17px; font-weight:800; font-variant-numeric:tabular-nums; }
+    .slides-tools { display:flex; gap:8px; flex-shrink:0; }
+    .slides button.plain { min-height:40px; padding:6px 12px; border-radius:0; border:1px solid #9ca3af; background:#fff; color:#111827; font-size:15px; font-weight:700; }
+    .slides button.plain.end { border-color:#b91c1c; color:#b91c1c; }
+    .slide-progress { height:4px; background:#e5e7eb; }
+    .slide-progress span { display:block; height:100%; width:0; background:#111827; }
+    .slide-toc { padding:0 0 12px; border-bottom:1px solid #d1d5db; }
+    .slide-toc.hidden { display:none; }
+    .toc-unit { margin:18px 0 2px; font-size:13px; font-weight:800; letter-spacing:.06em; color:#4b5563; }
+    .toc-list { list-style:none; margin:0; padding:0; }
+    .slides button.toc-jump { width:100%; min-height:44px; justify-content:flex-start; padding:8px 10px; border-radius:0; border-bottom:1px solid #eceff3; background:none; color:#111827; font-size:16px; font-weight:500; text-align:left; }
+    .slides button.toc-jump.current { background:#eef2f7; font-weight:800; }
+    .slides button.toc-jump.current::after { content:'　目前這頁'; font-size:13px; font-weight:600; color:#1e3a8a; }
+    .slide-body { padding:16px 0 8px; font-size:17px; line-height:1.8; }
+    .slide-head { padding:18px 14px 20px; background:var(--unit, #111827); color:#fff; }
+    .slide-kicker { margin:0 0 6px; font-size:13px; font-weight:700; letter-spacing:.04em; color:#e5e7eb; }
+    .slide-head h2 { margin:0; font-size:25px; line-height:1.35; font-weight:800; color:#fff; }
+    .slide-body > section { margin-top:12px; padding:16px 14px; }
+    .slide-body h3 { margin:0 0 8px; font-size:14px; font-weight:800; letter-spacing:.08em; color:#374151; }
+    .slide-body h3 small { margin-left:8px; font-size:12.5px; font-weight:500; letter-spacing:0; color:#6b7280; }
+    .slide-block.scene { background:#f1f3f6; }
+    .slide-block.warn { background:#fdecec; }
+    .slide-block.warn h3 { color:#991b1b; }
+    .slide-block.act { background:#e6f4ea; }
+    .slide-block.act h3 { color:#166534; }
+    .slide-block.law, .slide-block.key { background:#eceefc; }
+    .slide-block.law h3, .slide-block.key h3 { color:#3730a3; }
+    .slide-intro, .slide-viz, .slide-videos { background:#fff; }
+    .slide-body p { margin:0; }
+    .slide-body ul, .slide-body ol { margin:0; padding-left:1.3em; }
+    .slide-body li { margin:6px 0; }
+    .slide-lead { margin-bottom:12px !important; }
+    .law-basis { margin-top:10px !important; font-size:14px; color:#3730a3; }
+    .slide-tactics { margin-top:14px !important; padding-top:10px; border-top:1px solid #bfdcc9; font-size:14px; color:#14532d; }
+    .slide-source { margin:14px 14px 0 !important; font-size:13px; line-height:1.6; color:#6b7280; }
+    .talk { margin-top:12px; }
+    .talk-msg { margin-top:12px; }
+    .talk-who { font-size:13.5px; font-weight:700; color:#374151; }
+    .talk-who span { margin-left:6px; font-weight:500; color:#6b7280; }
+    .talk-msg.you .talk-who { color:#1e3a8a; }
+    .talk-text { font-size:16.5px; line-height:1.85; }
+    .talk-msg.sys .talk-text { color:#374151; }
+    .talk-msg.alert .talk-text { color:#991b1b; font-weight:700; }
+    .hl { background:#f9caca; color:#111827; padding:1px 2px; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+    .talk-legend { margin-top:12px !important; font-size:13px; color:#4b5563; }
+    .viz + .viz { margin-top:20px; }
+    .viz-title { margin-bottom:8px !important; font-size:15px; font-weight:800; }
+    .viz-table { width:100%; border-collapse:collapse; font-size:15.5px; line-height:1.6; }
+    .viz-table th, .viz-table td { padding:8px 10px; border-bottom:1px solid #e5e7eb; text-align:left; vertical-align:top; }
+    .viz-table thead th { background:#e5e7eb; border-bottom:0; font-size:13px; font-weight:700; color:#111827; }
+    .viz-table tbody th { font-weight:700; white-space:nowrap; }
+    .viz-table tbody th.unit { color:#fff; }
+    .viz-table td.bad { background:#fde2e2; color:#991b1b; font-weight:800; }
+    .viz-table .nw { white-space:nowrap; }
+    .viz-flow, .viz-ladder { list-style:none; margin:0; padding:0 !important; }
+    .viz-flow li, .viz-ladder li { margin:0; }
+    .viz-flow .n, .viz-ladder .n { display:inline-block; min-width:1.8em; font-weight:800; font-variant-numeric:tabular-nums; }
+    .viz-flow li:not(.arrow):not(.result) { padding:6px 10px; border-bottom:1px solid #e5e7eb; }
+    .viz-flow .n { color:#4b5563; }
+    .viz-flow .arrow { padding-left:.6em; color:#9ca3af; line-height:1.4; }
+    .viz-flow .result, .viz-ladder .result { padding:8px 10px; background:#991b1b; color:#fff; font-weight:800; }
+    .viz-flow .result .n, .viz-ladder .result .n { color:#fecaca; }
+    .viz-ladder li { padding:6px 10px; margin-left:calc(var(--i) * 1.1em); }
+    .viz-ladder li + li { margin-top:4px; }
+    .viz-ladder .s1 { background:#fdf2f2; }
+    .viz-ladder .s2 { background:#fbe3e3; }
+    .viz-ladder .s3 { background:#f8d2d2; }
+    .viz-ladder .s4 { background:#f4bfbf; }
+    .viz-ladder .s5 { background:#eeaaaa; }
+    .viz-ladder .n { color:#7f1d1d; }
+    .cmp { margin-top:12px; }
+    .cmp-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-size:15px; }
+    .cmp-head b { white-space:nowrap; }
+    .cmp-bar { height:16px; margin-top:4px; background:#4b5563; }
+    .cmp-bar.bad { background:#b91c1c; }
+    .viz-note { margin-top:10px !important; font-size:13.5px; color:#4b5563; }
+    .viz-figures { display:grid; grid-template-columns:1fr 1fr; padding:12px; background:#fdecec; }
+    .viz-figures div { padding-right:12px; }
+    .viz-figures div + div { padding-left:12px; border-left:1px solid #f3b8b8; }
+    .viz-figures strong { display:block; font-size:26px; line-height:1.25; color:#991b1b; }
+    .viz-figures span { font-size:13.5px; color:#4b5563; }
+    .viz-terms { margin:0; }
+    .viz-terms div { display:grid; grid-template-columns:3em 1fr; gap:10px; padding:8px 10px; border-bottom:1px solid #e5e7eb; }
+    .viz-terms dt { font-weight:800; color:#9ca3af; }
+    .viz-terms dd { margin:0; color:#6b7280; }
+    .viz-terms .on { background:#e6f4ea; }
+    .viz-terms .on dt { color:#166534; }
+    .viz-terms .on dd { color:#111827; }
+    .tactic-list { margin:0; }
+    .tactic-list div { display:grid; grid-template-columns:6.5em 1fr; gap:10px; padding:8px 0; border-bottom:1px solid #f3c7c7; font-size:16px; }
+    .tactic-list dt { font-weight:800; color:#991b1b; }
+    .tactic-list dd { margin:0; }
+    .tactic-list small { display:block; margin-top:2px; font-size:13px; color:#6b7280; }
+    .gallery-hint { margin-bottom:6px !important; font-size:13px; color:#6b7280; }
+    .slide-gallery { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px; -webkit-overflow-scrolling:touch; }
+    .slide-fig { flex:0 0 auto; width:88%; max-width:460px; margin:0; scroll-snap-align:start; }
+    .slide-fig img { display:block; width:100%; height:auto; background:#111827; cursor:zoom-in; }
+    .slide-fig figcaption { margin-top:6px; font-size:13.5px; line-height:1.55; color:#4b5563; }
+    .slide-last { margin:12px 0 0; font-size:14px; color:#4b5563; }
+    .slide-nav { position:sticky; bottom:0; z-index:5; display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:10px 0 calc(10px + env(safe-area-inset-bottom)); background:#fff; border-top:1px solid #d1d5db; }
+    .slide-nav button { min-height:46px; border-radius:0; }
+    .slide-nav #slide-prev { background:#fff; color:#111827; border:1px solid #111827; }
+    .slide-nav #slide-next { background:#111827; color:#fff; border:1px solid #111827; }
+    .slide-nav button:disabled { background:#fff !important; color:#9ca3af !important; border-color:#d1d5db !important; cursor:default; }
+    .overlay { position:fixed; inset:0; z-index:1000; display:flex; align-items:center; justify-content:center; padding:16px; background:rgba(17,24,39,.72); }
+    .overlay.hidden { display:none; }
+    .confirm-box { width:min(420px,100%); background:#fff; border:1px solid #111827; line-height:1.7; color:#111827; }
+    .confirm-box #slide-confirm-title { margin:0; padding:12px 18px; background:#991b1b; color:#fff; }
+    .confirm-box p { margin:0; padding:14px 18px 0; }
+    .confirm-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:16px 18px 18px; }
+    .confirm-actions button { border-radius:0; }
+    .confirm-actions .keep { background:#fff; color:#111827; border:1px solid #111827; }
+    .confirm-actions .end { background:#b91c1c; color:#fff; border:1px solid #b91c1c; }
+    .lightbox { flex-direction:column; gap:12px; background:rgba(17,24,39,.94); }
+    .lightbox img { max-width:100%; max-height:78vh; }
+    .lightbox p { margin:0; max-width:560px; color:#f3f4f6; font-size:15px; line-height:1.5; text-align:center; }
+    .lightbox button { border-radius:0; background:#fff; color:#111827; min-height:44px; }
+    @media (max-width:520px) {
+      body { padding:12px; }
+      main { padding:16px; }
+      main.reading { padding:0; }
+      .slide-body { font-size:16.5px; }
+      .slide-head h2 { font-size:23px; }
+      .slide-body > section { padding:14px 12px; }
+      .viz-table { font-size:15px; }
+      .viz-table th, .viz-table td { padding:8px 8px; }
+      .tactic-list div { grid-template-columns:5.6em 1fr; font-size:15.5px; }
+      .viz-figures { grid-template-columns:1fr; }
+      .viz-figures div + div { margin-top:10px; padding:10px 0 0; border-left:0; border-top:1px solid #f3b8b8; }
+    }
+    /* SLIDES_CSS_END */
   </style>
 </head>
 <body>
-  <main>
+  <main id="page">
     <h1>影片組學習活動</h1>
-    <p class="meta">受試者代碼：<span id="participant-code" class="code"></span><br>請依序完整觀看五支影片，共 6 分 16 秒。播放完一支後，系統會自動進入下一支。</p>
+    <p class="meta">受試者代碼：<span id="participant-code" class="code"></span><br>請依序完整觀看五支影片，共 6 分 16 秒。播放完一支後，系統會自動進入下一支。五支影片播完後，請用同一支手機閱讀自學簡報，直到研究人員宣布介入時段結束。</p>
     <div class="progress" aria-label="影片進度">
       <div class="step">1</div><div class="step">2</div><div class="step">3</div><div class="step">4</div><div class="step">5</div>
     </div>
@@ -42,9 +189,46 @@
     <button id="retry-player" class="hidden" type="button">重試載入影片</button>
     <p id="status" class="notice" role="status" aria-live="polite">按下開始後，請保持本頁開啟。</p>
     <p id="storage-warning" class="notice hidden" role="alert"></p>
+    <section id="slides" class="slides hidden" aria-label="自學簡報">
+      <div class="slides-bar">
+        <div class="slides-heading">
+          <p id="slide-unit" class="slide-unit">自學簡報</p>
+          <p id="slide-counter" class="slide-counter" aria-live="polite"></p>
+        </div>
+        <div class="slides-tools">
+          <button id="slide-toc-toggle" type="button" class="plain" aria-expanded="false" aria-controls="slide-toc">目錄</button>
+          <button id="slide-end" type="button" class="plain end">結束閱讀</button>
+        </div>
+      </div>
+      <div class="slide-progress" aria-hidden="true"><span id="slide-progress-fill"></span></div>
+      <nav id="slide-toc" class="slide-toc hidden" aria-label="簡報目錄"></nav>
+      <article id="slide-body" class="slide-body"></article>
+      <p id="slide-last" class="slide-last hidden">這是最後一頁。可以用「目錄」或「上一頁」回頭重看，直到研究人員宣布介入時段結束。</p>
+      <div class="slide-nav">
+        <button id="slide-prev" type="button">‹ 上一頁</button>
+        <button id="slide-next" type="button">下一頁 ›</button>
+      </div>
+    </section>
+    <p id="slides-closed" class="notice hidden" role="status">自學簡報已結束閱讀，這支手機不會再顯示簡報。請依研究人員指示填寫學習單，再前往後測。</p>
+    <p id="posttest-note" class="notice hidden">請先閱讀上方的自學簡報。研究人員宣布介入時段結束後，請按「結束閱讀」，填寫學習單，再前往後測。</p>
     <a id="posttest" class="hidden" href="#" target="_blank" rel="noopener">五支影片已完成，前往後測</a>
     <p id="error" class="notice error hidden" role="alert"></p>
   </main>
+  <div id="slide-confirm" class="overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="slide-confirm-title">
+    <div class="confirm-box">
+      <p id="slide-confirm-title"><strong>確定結束閱讀？</strong></p>
+      <p>結束後，這支手機就不能再打開自學簡報。請在研究人員宣布介入時段結束後再按。</p>
+      <div class="confirm-actions">
+        <button id="slide-confirm-no" type="button" class="keep">繼續閱讀</button>
+        <button id="slide-confirm-yes" type="button" class="end">確定結束</button>
+      </div>
+    </div>
+  </div>
+  <div id="lightbox" class="overlay lightbox hidden" role="dialog" aria-modal="true" aria-label="放大圖片">
+    <img id="lightbox-img" alt="">
+    <p id="lightbox-cap"></p>
+    <button id="lightbox-close" type="button">關閉</button>
+  </div>
 
   <script>
   /* VIDEO_INTERVENTION_CORE_START */
@@ -93,6 +277,1613 @@
   });
   /* VIDEO_INTERVENTION_CORE_END */
 
+  /* VIDEO_SLIDES_START */
+  // 影片組自學簡報：依論文計畫書 v10 附錄十「影片組自學簡報大綱」逐頁編製，共 28 頁（說明頁＋單元一至五 6、5、5、7、4 頁）。
+  // 文字取自《午夜委託》v46 的情境、警訊、165 查證建議、結局說明與詐騙手法圖鑑；1-5 引用彭耀祖等人（2026），4-7 的法律說明沿用附錄十。
+  // 對白以「對話節錄」呈現（talk，紅色底線標出警訊）；需要整理資訊的頁面另有表格、流程或比較（viz），全以文字排版繪製，不用遊戲截圖與裝飾圖示。
+  // video-slides/ 只放五支影片的畫面。
+  const VIDEO_SLIDES = Object.freeze({
+    "units": [
+      {
+        "id": 0,
+        "title": "閱讀方式",
+        "short": "說明"
+      },
+      {
+        "id": 1,
+        "title": "單元一　遊戲帳號交易與釣魚連結",
+        "short": "單元一",
+        "minutes": 6
+      },
+      {
+        "id": 2,
+        "title": "單元二　人頭帳戶與提款卡",
+        "short": "單元二",
+        "minutes": 5
+      },
+      {
+        "id": 3,
+        "title": "單元三　辦門號換現金",
+        "short": "單元三",
+        "minutes": 5
+      },
+      {
+        "id": 4,
+        "title": "單元四　現金代收與車手招募",
+        "short": "單元四",
+        "minutes": 7
+      },
+      {
+        "id": 5,
+        "title": "單元五　冷靜、查證、拒絕與求助",
+        "short": "單元五",
+        "minutes": 4
+      }
+    ],
+    "pages": [
+      {
+        "id": "intro",
+        "unit": 0,
+        "title": "閱讀方式",
+        "lead": "這份簡報依研究遊戲《午夜委託》的內容編製。遊戲描寫一個晚上，四位朋友先後來電，帶出四種詐騙情境；簡報分成四個單元介紹，再加上「冷靜、查證、拒絕與求助」單元，連同本頁共 28 頁。",
+        "items": [
+          "每頁先看「遊戲情境」，再看「警訊」與「正確做法」。",
+          "遊戲裡的對話以「對話節錄」呈現，紅色底色標出警訊；部分頁面另有依遊戲內容整理的表格或流程。影片畫面取自剛才的五支影片，點一下可以放大。",
+          "色塊代表內容：灰底是遊戲情境，紅底是警訊，綠底是正確做法，紫底是重點與法律說明；每頁最上方色塊的顏色代表所屬單元（見下表）。",
+          "用畫面下方的「上一頁」「下一頁」翻閱，也可以從「目錄」跳到任一頁。讀完後可以回頭重看。",
+          "研究人員宣布介入時段結束時，請按右上角的「結束閱讀」。結束後，這支手機就不能再打開簡報。",
+          "簡報只有閱讀內容，沒有作答、選擇或計分。"
+        ],
+        "videos": [
+          {
+            "src": "v1-04.jpg",
+            "cap": "影片 1《假網購真詐騙！》：「這雙鞋子也太便宜了吧 撿到寶了」",
+            "w": 800,
+            "h": 450
+          },
+          {
+            "src": "v2-13.jpg",
+            "cap": "影片 2《好心「幫忙投票」帳號恐被盜！》：「原來是要幫忙投票」",
+            "w": 800,
+            "h": 450
+          },
+          {
+            "src": "v3-13.jpg",
+            "cap": "影片 3《點了就破產？！》：「趕緊用線上繳費繳一繳」",
+            "w": 800,
+            "h": 450
+          },
+          {
+            "src": "v4-04.jpg",
+            "cap": "影片 4《「保證獲利」就是詐騙！》：「這個群組也太會賺錢了吧」",
+            "w": 800,
+            "h": 450
+          },
+          {
+            "src": "v5-01.jpg",
+            "cap": "影片 5《兼職淪為詐騙共犯？》：「誠徵接案助理，免經驗、學生可……日領薪資」",
+            "w": 800,
+            "h": 450
+          }
+        ],
+        "source": "影片畫面截自華南永昌綜合證券官方 YouTube 頻道。",
+        "viz": [
+          {
+            "type": "table",
+            "title": "五個單元",
+            "head": [
+              "單元",
+              "內容",
+              "頁數"
+            ],
+            "rowHead": true,
+            "narrowLast": true,
+            "rowUnits": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "rows": [
+              [
+                "單元一",
+                "傍晚 6:30，同班好友阿杰來電：遊戲帳號交易與釣魚連結（約 6 分鐘）",
+                "6 頁"
+              ],
+              [
+                "單元二",
+                "晚上 7:00，國中同學小廷來電：人頭帳戶與提款卡（約 5 分鐘）",
+                "5 頁"
+              ],
+              [
+                "單元三",
+                "晚上 8:00，跆拳社同學阿凱來電：辦門號換現金（約 5 分鐘）",
+                "5 頁"
+              ],
+              [
+                "單元四",
+                "晚上 9:30，電競社隊友小宇來電：現金代收與車手招募（約 7 分鐘）",
+                "7 頁"
+              ],
+              [
+                "單元五",
+                "冷靜、查證、拒絕與求助（約 4 分鐘）",
+                "4 頁"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "1-1",
+        "unit": 1,
+        "title": "高價收購與限時要求",
+        "scene": "傍晚六點半，電競社練習剛結束，同班好友阿杰打電話來，說有人要收購他的電競帳號。",
+        "warn": [
+          "高價收購、限時完成，還要求你代為操作，三者同時出現，是遊戲帳號詐騙常見的開場。",
+          "「今晚十一點前」這類期限是時間壓迫，用來壓縮你思考與查證的時間。",
+          "「救我一命」是用交情要你答應，屬於情感勒索。"
+        ],
+        "act": [
+          "對方越急，越要先問清楚是哪個平台，自己查得到才算數。",
+          "不點開對方提供的連結，改用官方入口查詢，或先撥打 165 確認；連結可以保留下來當作證據。",
+          "答應幫忙前，先找另一位可信任的人一起判斷。"
+        ],
+        "tactics": [
+          "時間壓迫",
+          "情感勒索"
+        ],
+        "talk": {
+          "items": [
+            {
+              "name": "阿杰",
+              "via": "語音",
+              "text": "欸接了接了！救我一命！我那個電競帳號連限定造型，真的有人開三萬收！可是買家說今晚十一點前要做完「平台驗證」，不然單子就作廢。"
+            },
+            {
+              "name": "阿杰",
+              "via": "語音",
+              "text": "我手機剩 8% 快關機了，驗證連結我傳給你，你幫我先用你的手機弄！"
+            }
+          ],
+          "marks": [
+            "救我一命",
+            "開三萬收",
+            "今晚十一點前",
+            "你幫我先用你的手機弄"
+          ]
+        }
+      },
+      {
+        "id": "1-2",
+        "unit": 1,
+        "title": "群組截圖與學長保證",
+        "scene": "阿杰把電競社二軍小隊群（21 人）的畫面直接轉傳過來。",
+        "warn": [
+          "截圖、限時動態與學長保證都只是他人說法，不能取代查證。",
+          "這張出金截圖的平台標誌模糊，收款帳號 user_8891 也和學長的暱稱不符，無法確認截圖屬於誰；截圖可以修改或裁切，不能單獨證明交易。",
+          "「大家都在做」是社會認同手法：參與人數不能證明安全，假投資群組也會安排成員假裝獲利。"
+        ],
+        "act": [
+          "把群組熱度和可以查證的資料分開判斷。",
+          "自己到官方商店搜尋這個平台，不走群組給的連結；保留截圖後，透過官方入口或 165 確認。"
+        ],
+        "tactics": [
+          "社會認同",
+          "假截圖證明"
+        ],
+        "videos": [
+          {
+            "src": "v4-07.jpg",
+            "cap": "影片 4《「保證獲利」就是詐騙！》：群組成員貼出獲利畫面，感謝「老師」",
+            "w": 800,
+            "h": 450
+          },
+          {
+            "src": "v4-13.jpg",
+            "cap": "影片 4《「保證獲利」就是詐騙！》：「帶進帶出 保證獲利」",
+            "w": 800,
+            "h": 450
+          }
+        ],
+        "viz": [
+          {
+            "type": "table",
+            "title": "這張出金截圖能證明什麼？",
+            "head": [
+              "截圖上的項目",
+              "查看結果"
+            ],
+            "rowHead": true,
+            "rows": [
+              [
+                "平台標誌",
+                "模糊不清，無法核對"
+              ],
+              [
+                "收款人",
+                "user_8891，和學長的暱稱不符，無法確認截圖屬於誰"
+              ],
+              [
+                "出金時間",
+                "不能證明交易真偽"
+              ]
+            ]
+          }
+        ],
+        "talk": {
+          "items": [
+            {
+              "name": "學長",
+              "via": "群組",
+              "text": "昨天申請的出金剛剛到帳，18,000 實拿，截圖放這，要進的把握時間"
+            },
+            {
+              "name": "阿樂",
+              "via": "群組",
+              "text": "太神了吧，我下個月的鍵盤有著落了"
+            },
+            {
+              "name": "萱萱",
+              "via": "限時動態",
+              "text": "這個平台比其他家好用，用過都知道"
+            },
+            {
+              "name": "糖糖",
+              "via": "群組",
+              "text": "求連結 +1 +1"
+            },
+            {
+              "name": "阿杰",
+              "via": "LINE",
+              "text": "你自己看，學長都出金了，整個群都在+1。大家都在用，你不要害我錯過這一筆。"
+            }
+          ],
+          "marks": [
+            "18,000 實拿",
+            "截圖放這",
+            "用過都知道",
+            "大家都在用"
+          ]
+        }
+      },
+      {
+        "id": "1-3",
+        "unit": 1,
+        "title": "仿冒交易頁面",
+        "scene": "你打開阿杰傳來的連結，是一個「電競帳號交易中心」：官方風格的藍色介面、跑馬燈客服，還有一面短影音實測牆。頁面宣稱，協助驗證的人也要用自己的遊戲帳號密碼「完成保證金驗證」。",
+        "warn": [
+          "釣魚連結會仿冒官方網站，誘使你輸入帳號密碼與驗證碼。",
+          "看似正式的頁面，會讓人把對介面的信任誤當成對制度的信任；介面是否逼真，不能作為安全判斷的依據。",
+          "交易頁面要求遊戲帳號密碼、社群小帳、簡訊驗證碼、身分證或金融資料，都是警訊。"
+        ],
+        "act": [
+          "不使用他人提供的連結；自行輸入官方網址、使用官方 App，或撥打 165、查詢 165 全民防騙網。",
+          "如果已經輸入帳號密碼，立即更改密碼、通知平台、保留畫面並撥打 165。"
+        ],
+        "tactics": [
+          "釣魚連結"
+        ],
+        "videos": [
+          {
+            "src": "v1-22.jpg",
+            "cap": "影片 1《假網購真詐騙！》：在導流網站「YES 下單成功」",
+            "w": 800,
+            "h": 450
+          },
+          {
+            "src": "v1-46.jpg",
+            "cap": "影片 1《假網購真詐騙！》：付款後，「我被賣家封鎖了」",
+            "w": 800,
+            "h": 450
+          }
+        ],
+        "viz": [
+          {
+            "type": "table",
+            "title": "連結打開後的頁面",
+            "rows": [
+              [
+                "網址",
+                "對方傳來的連結"
+              ],
+              [
+                "名稱",
+                "電競帳號交易中心"
+              ],
+              [
+                "版面",
+                "官方風格的藍色介面、跑馬燈客服、短影音實測牆"
+              ],
+              [
+                "要求",
+                "協助驗證的人也要用自己的遊戲帳號密碼「完成保證金驗證」"
+              ],
+              [
+                "判斷",
+                "仿冒頁面"
+              ]
+            ],
+            "bad": [
+              4
+            ]
+          },
+          {
+            "type": "table",
+            "title": "入口的差別",
+            "head": [
+              "對方給的連結",
+              "自己找的官方入口"
+            ],
+            "rows": [
+              [
+                "不點開、不登入；可以保留下來當證據",
+                "自行輸入官方網址、使用官方 App，或撥打 165"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "1-4",
+        "unit": 1,
+        "title": "簡訊驗證碼",
+        "scene": "你照頁面輸入帳密後，畫面接連出現三則訊息。",
+        "warn": [
+          "簡訊驗證碼是帳號的重要安全防線。官方客服不會要求你提供，更不會用私訊索取。",
+          "「凍結」是製造恐慌的話術；真正讓帳號面臨盜用風險的，是輸入驗證碼。",
+          "60 秒倒數是時間壓迫，越急越要停下來。"
+        ],
+        "act": [
+          "驗證碼不提供給任何人；簡訊本身就寫著「切勿提供他人」。",
+          "關掉頁面、停止輸入並更改密碼；用自己查到的客服電話回撥，或撥打 165，才是查證。"
+        ],
+        "tactics": [
+          "釣魚連結",
+          "時間壓迫"
+        ],
+        "videos": [
+          {
+            "src": "v3-19.jpg",
+            "cap": "影片 3《點了就破產？！》：在繳費頁面輸入「交易驗證碼」",
+            "w": 800,
+            "h": 450
+          },
+          {
+            "src": "v3-22.jpg",
+            "cap": "影片 3《點了就破產？！》：接著「一直跳出海外刷卡通知」",
+            "w": 800,
+            "h": 450
+          }
+        ],
+        "talk": {
+          "items": [
+            {
+              "name": "平台安全中心（用官方標誌當頭像）",
+              "via": "私訊",
+              "text": "您好，這裡是平台安全中心。系統偵測到您的帳號有異常登入，請提供簡訊驗證碼以協助保全。"
+            },
+            {
+              "who": "sys",
+              "name": "簡訊",
+              "text": "【驗證碼 481253，切勿提供他人】"
+            },
+            {
+              "who": "alert",
+              "name": "頁面跳出紅色視窗",
+              "text": "60 秒內未完成驗證，帳號將被凍結。"
+            }
+          ],
+          "marks": [
+            "請提供簡訊驗證碼",
+            "切勿提供他人",
+            "60 秒內",
+            "將被凍結"
+          ]
+        }
+      },
+      {
+        "id": "1-5",
+        "unit": 1,
+        "title": "假冒App與手機權限",
+        "sceneLabel": "情境",
+        "scene": "你在社群上滑到一則追劇廣告，點進連結後，被引導到非官方的商店下載一款短劇 App。安裝後，App 以「更新」為由，反覆要求你開啟「讀取簡訊」與「無障礙」權限。",
+        "warn": [
+          "對方取得這些權限後，就能讀取簡訊驗證碼並遠端操作手機轉帳。新聞報導，兩個多月內已有逾百件相關案件，損失逾 1,742 萬元（彭耀祖等人，2026）。"
+        ],
+        "act": [
+          "只從官方商店下載 App，不開啟不必要的權限。",
+          "定期檢查手機裡有沒有不明的 App，以及無障礙設定（彭耀祖等人，2026）。"
+        ],
+        "tactics": [],
+        "videos": [
+          {
+            "src": "v3-10.jpg",
+            "cap": "影片 3《點了就破產？！》：手機收到一則繳費通知（「老糊塗了！連水費都忘記繳」）",
+            "w": 800,
+            "h": 450
+          },
+          {
+            "src": "v3-34.jpg",
+            "cap": "影片 3《點了就破產？！》：「任何陌生連結、中獎訊息、線上繳費 一律提高警覺並查證」",
+            "w": 800,
+            "h": 450
+          }
+        ],
+        "source": "資料來源：彭耀祖、張梓嘉、陳冠勳（2026 年 11 月 26 日）。假冒短劇App夾帶惡意程式 網銀盜轉案損失1742萬。公視新聞網。",
+        "viz": [
+          {
+            "type": "table",
+            "title": "假冒 App 怎麼拿到驗證碼",
+            "rows": [
+              [
+                "下載來源",
+                "社群廣告的連結，引導到非官方商店"
+              ],
+              [
+                "App 的要求",
+                "以「更新」為由，反覆要求開啟「讀取簡訊」與「無障礙」權限"
+              ],
+              [
+                "取得權限後",
+                "可以讀取簡訊驗證碼，並遠端操作手機轉帳"
+              ]
+            ],
+            "bad": [
+              2
+            ]
+          },
+          {
+            "type": "figures",
+            "items": [
+              {
+                "value": "逾百件",
+                "label": "兩個多月內的相關案件"
+              },
+              {
+                "value": "逾 1,742 萬元",
+                "label": "損失金額"
+              }
+            ],
+            "cite": "資料來源：彭耀祖等人（2026）"
+          }
+        ]
+      },
+      {
+        "id": "1-6",
+        "unit": 1,
+        "title": "帳號被盜之後",
+        "scene": "交出驗證碼兩分鐘後，你的遊戲帳號被登出，密碼也被改掉。接著，你的社群小帳收到一則來自「自己帳號」的訊息。",
+        "warn": [
+          "帳號被盜後，對方可能要求你配合其他行動。照做不保證能拿回帳號，還可能讓你幫忙散播詐騙內容。",
+          "越想快點拿回帳號，越容易答應更離譜的要求。"
+        ],
+        "act": [
+          "不依指示操作，先保留勒索訊息。",
+          "立即更改其他平台的相同密碼，通知平台客服與好友。",
+          "撥打 165 或報警。被騙之後的處理速度，決定損失會不會繼續擴大。"
+        ],
+        "tactics": [],
+        "videos": [
+          {
+            "src": "v2-28.jpg",
+            "cap": "影片 2《好心「幫忙投票」帳號恐被盜！》：「怎麼被登入了」",
+            "w": 800,
+            "h": 450
+          },
+          {
+            "src": "v2-34.jpg",
+            "cap": "影片 2《好心「幫忙投票」帳號恐被盜！》：「密碼還被改掉 是怎麼回事」",
+            "w": 800,
+            "h": 450
+          }
+        ],
+        "talk": {
+          "items": [
+            {
+              "name": "你自己的帳號",
+              "via": "私訊",
+              "text": "帳號在我們手上。想拿回來？幫我們發三十則廣告私訊給你的好友就歸還。不照做，你跟同學的聊天紀錄就等著被公開。"
+            }
+          ],
+          "marks": [
+            "幫我們發三十則廣告私訊給你的好友就歸還",
+            "聊天紀錄就等著被公開"
+          ]
+        }
+      },
+      {
+        "id": "2-1",
+        "unit": 2,
+        "title": "「租帳戶」的邀請",
+        "scene": "晚上七點，你坐在回家的公車上，國中同學小廷打來。",
+        "warn": [
+          "「租帳戶」「掛帳戶」「學生帳戶乾淨」都是人頭帳戶招募的話術。",
+          "說是「放著收租金」，其實是要讓來路不明的錢從你的帳戶進出；「避稅」之類的說法，是在包裝不明金流。",
+          "帳戶平時沒在用也一樣，只要有不明款項進出，帳戶持有人仍會面臨風險。"
+        ],
+        "act": [
+          "帳戶、提款卡、密碼，一樣都不交給任何人。",
+          "出租帳戶可能使帳戶成為人頭帳戶，並涉及幫助詐欺與洗錢風險：停止對話、保留紀錄，並撥打 165。"
+        ],
+        "tactics": [
+          "人頭帳戶"
+        ],
+        "talk": {
+          "items": [
+            {
+              "name": "小廷",
+              "via": "語音",
+              "text": "兄弟，我出事了……我欠學長三千五，他今天直接在社團小群點我名字。他說有個網拍工作室缺「掛帳戶」的人，一本存摺月租兩萬，學生的帳戶最乾淨。"
+            },
+            {
+              "name": "小廷",
+              "via": "語音",
+              "text": "就是把存摺放著收租金而已啊！工作室說他們做網拍，要「分散收貨款」才不會被課稅。……你那個辦了都沒在用的戶頭剛剛好啊！"
+            }
+          ],
+          "marks": [
+            "掛帳戶",
+            "一本存摺月租兩萬",
+            "學生的帳戶最乾淨",
+            "放著收租金",
+            "分散收貨款",
+            "不會被課稅"
+          ]
+        }
+      },
+      {
+        "id": "2-2",
+        "unit": 2,
+        "title": "存摺封面與證件",
+        "scene": "小廷把你拉進一個三人小群，自稱「財務-Ken」的人立刻回覆。",
+        "warn": [
+          "先索取看似不重要的資料，再提供小額款項，是人頭帳戶詐騙常見的前置手法。資料是一層一層要的：今天末四碼，明天卡片，後天密碼。",
+          "正當工作不會用 LINE 蒐集身分證正反面影像；證件影像外流後，可能被拿去辦門號、辦貸款或開立其他帳戶。"
+        ],
+        "act": [
+          "存摺封面與提款卡末四碼也是金融資料，不拍照傳送；保留對話後，聯絡銀行或 165。",
+          "要求對方提供統一編號並查公司登記；拒絕提供或查無資料，都屬於警訊。"
+        ],
+        "tactics": [
+          "證件蒐集"
+        ],
+        "videos": [
+          {
+            "src": "v5-22.jpg",
+            "cap": "影片 5《兼職淪為詐騙共犯？》：註冊時要填身分證字號與銀行帳戶",
+            "w": 800,
+            "h": 450
+          }
+        ],
+        "viz": [
+          {
+            "type": "ladder",
+            "title": "資料是一層一層要的",
+            "items": [
+              "存摺封面",
+              "提款卡背面末四碼",
+              "身分證正反面（說是建檔）",
+              "提款卡（超商店到店寄出）",
+              "密碼（寫在便條紙上）"
+            ],
+            "end": "帳戶整個交到別人手上"
+          }
+        ],
+        "talk": {
+          "items": [
+            {
+              "name": "財務-Ken",
+              "via": "LINE",
+              "text": "新朋友你好，我們有保障流程：不用先寄卡，先拍存摺封面＋提款卡背面末四碼，系統確認是本人帳戶。"
+            },
+            {
+              "name": "財務-Ken",
+              "via": "LINE",
+              "text": "本人核對過了。最後一步，身分證正反面各拍一張，我們要建檔造冊，不然財務那邊不給過。資料只在系統內部用，不會外流。"
+            },
+            {
+              "name": "小廷",
+              "via": "LINE",
+              "text": "我上次也傳了啊，沒事。"
+            }
+          ],
+          "marks": [
+            "存摺封面＋提款卡背面末四碼",
+            "身分證正反面各拍一張",
+            "不會外流"
+          ]
+        }
+      },
+      {
+        "id": "2-3",
+        "unit": 2,
+        "title": "小額誠意金",
+        "scene": "你傳出資料不到十分鐘，手機跳出一則通知。",
+        "warn": [
+          "對方先匯一筆小額款項，是為了取得你的信任，接著才會提出真正的要求；小額入帳不能證明對方可信。",
+          "提款卡與密碼一旦交付，帳戶裡的所有金流都會算在你頭上。"
+        ],
+        "act": [
+          "這筆錢不要動用，直接聯絡銀行說明並退回；保留對話後撥打 165。",
+          "先問家人。遊戲裡媽媽說：「錢原封不動退回去、卡收好……需要的話，媽媽陪你跑一趟銀行。」",
+          "把寄件單截圖存下來，不寄卡，直接去銀行辦掛失。"
+        ],
+        "tactics": [
+          "小額測試"
+        ],
+        "videos": [
+          {
+            "src": "v4-37.jpg",
+            "cap": "影片 4《「保證獲利」就是詐騙！》：先讓你領到一筆錢，「看來不是詐騙」",
+            "w": 800,
+            "h": 450
+          }
+        ],
+        "viz": [
+          {
+            "type": "flow",
+            "title": "從誠意金到交出帳戶",
+            "steps": [
+              "先匯 500 元「誠意金」取得信任",
+              "再要你寄出提款卡",
+              "連密碼也一起要"
+            ],
+            "result": "帳戶裡的所有金流都算在你頭上"
+          }
+        ],
+        "talk": {
+          "items": [
+            {
+              "who": "sys",
+              "name": "銀行通知",
+              "text": "【存入 NT$500】"
+            },
+            {
+              "name": "財務-Ken",
+              "via": "LINE",
+              "text": "誠意金到帳囉！確認合作愉快！接下來把提款卡用超商店到店寄給我們，下週一開始，每個月兩萬準時入帳。"
+            },
+            {
+              "name": "財務-Ken",
+              "via": "附上寄件單，收件人「陳先生」",
+              "text": "卡片今天寄出，明天就能開始跑帳。密碼寫在便條紙上一起放進去，不然我們刷不了。跑完就還你，放心。"
+            }
+          ],
+          "marks": [
+            "誠意金",
+            "把提款卡用超商店到店寄給我們",
+            "密碼寫在便條紙上一起放進去"
+          ]
+        }
+      },
+      {
+        "id": "2-4",
+        "unit": 2,
+        "title": "以朋友欠款施壓",
+        "scene": "你還沒回覆，群組裡出現一個新頭像「K哥」。",
+        "warn": [
+          "拿朋友欠的錢逼你交出帳戶，一邊勒索感情、一邊逼你限時決定。",
+          "對方把朋友當成人質，要你在害怕的時候交出帳戶；以朋友的債務威脅你，已涉及恐嚇風險。"
+        ],
+        "act": [
+          "先把對話截圖存好，再封鎖這個帳號；保留的對話，之後報案或協助朋友時都能當作證據。",
+          "立刻告訴老師和小廷的爸媽。向可信任的大人求助，可以中止對方製造的倒數壓力。",
+          "截圖保留對話，直接交由警方或 165 處理。"
+        ],
+        "tactics": [
+          "情感勒索",
+          "時間壓迫"
+        ],
+        "talk": {
+          "items": [
+            {
+              "name": "K哥",
+              "via": "LINE",
+              "text": "小朋友，小廷欠的三千五今晚要結。你那本帳戶點個頭，他的債我直接抹掉，你每個月再收兩萬。不點頭的話，他的事就得用他的方式處理了。給你兩分鐘。"
+            }
+          ],
+          "marks": [
+            "小廷欠的三千五今晚要結",
+            "他的事就得用他的方式處理了",
+            "給你兩分鐘"
+          ]
+        }
+      },
+      {
+        "id": "2-5",
+        "unit": 2,
+        "title": "帳戶成為警示帳戶",
+        "scene": "你把提款卡和密碼寄了出去。三天後的下午，手機響起陌生號碼。",
+        "warn": [
+          "交付帳戶可能涉及幫助詐欺或洗錢相關風險，並可能承擔被害損失的民事求償；帳戶被通報為警示帳戶後，相關金融服務也可能受限。",
+          "被要求「再找一個人」時，你已經被安排成招募的一環；介紹他人提供帳戶，責任更重。"
+        ],
+        "act": [
+          "對銀行說實話並報案。帳戶已經借出後，主動說明並報案是最重要的一步。",
+          "不再開新帳戶、不介紹任何人，也不私下和對方協商「把錢還回去」。",
+          "保留 LINE 對話、已傳照片、寄件紀錄與入帳通知，可以請家人陪同前往。"
+        ],
+        "tactics": [],
+        "videos": [
+          {
+            "src": "v4-app2.jpg",
+            "cap": "影片 4《「保證獲利」就是詐騙！》：帳戶「已被列為警示戶」，「我的錢要怎麼拿回來」",
+            "w": 800,
+            "h": 450
+          }
+        ],
+        "viz": [
+          {
+            "type": "table",
+            "title": "交付帳戶可能面對的後果",
+            "rows": [
+              [
+                "刑事",
+                "可能涉及幫助詐欺或洗錢相關風險"
+              ],
+              [
+                "民事",
+                "可能承擔被害損失的民事求償"
+              ],
+              [
+                "金融",
+                "帳戶功能與相關金融服務可能受限"
+              ]
+            ]
+          }
+        ],
+        "talk": {
+          "items": [
+            {
+              "name": "銀行防詐專員",
+              "via": "來電",
+              "text": "您名下帳戶今日有多筆不明款項快速進出，已被通報為警示帳戶，所有交易功能暫停。請問這張提款卡目前在您本人手上嗎？"
+            },
+            {
+              "name": "K哥",
+              "via": "LINE，帳戶凍結的隔天",
+              "text": "戶頭被鎖很正常啦，做這行都會遇到。不過你現在欠我們一本能用的……找個社團同學開一本新的過來，介紹費五千，當場給你。"
+            }
+          ],
+          "marks": [
+            "已被通報為警示帳戶",
+            "找個社團同學開一本新的過來"
+          ]
+        }
+      },
+      {
+        "id": "3-1",
+        "unit": 3,
+        "title": "「學生專案」領現金",
+        "scene": "晚上八點，你在補習班樓下的超商買好飯糰，跆拳社同學阿凱打來。",
+        "warn": [
+          "以你的名義申辦門號、領取手機後再轉交第三人，合約與帳單責任仍由申辦人承擔。",
+          "無法說明資金來源與責任歸屬的方案，屬於高風險話術；「月租會匯給你」建立在對方持續付款的前提上，你無法保證對方履約。"
+        ],
+        "act": [
+          "先問清楚：手機賣掉、門號留著，月租到底算誰的？合約掛你的名字，就是你的債。",
+          "直接打電信業者官方客服，問這種「學生專案」存不存在；不要替他人辦門號。"
+        ],
+        "tactics": [
+          "辦門號換現金"
+        ],
+        "viz": [
+          {
+            "type": "flow",
+            "title": "手機和責任各往哪裡去",
+            "steps": [
+              "你用自己的名字簽約辦門號",
+              "新手機交給對方「配合的人」",
+              "你拿到五千元"
+            ],
+            "result": "合約、月租與帳單仍在你名下"
+          }
+        ],
+        "talk": {
+          "items": [
+            {
+              "name": "阿凱",
+              "via": "語音",
+              "text": "拜託幫我這一次！車站前那間通訊行在跑「學生專案」：用你的名字辦一個門號，現場領新手機，直接轉賣給他們配合的人，你當場拿五千現金！月租他們每個月會匯給你去繳。"
+            },
+            {
+              "name": "阿凱",
+              "via": "語音",
+              "text": "跆拳社已經有人辦了三個門號，昨天還發限動炫耀新球鞋！"
+            }
+          ],
+          "marks": [
+            "用你的名字辦一個門號",
+            "直接轉賣給他們配合的人",
+            "月租他們每個月會匯給你去繳"
+          ]
+        }
+      },
+      {
+        "id": "3-2",
+        "unit": 3,
+        "title": "說客與合照",
+        "scene": "往車站的路上，一個陌生帳號加你好友。",
+        "warn": [
+          "自稱親身參與的人，也可能是事先安排的說客，而且他可能還沒收到後續帳單。",
+          "一個關鍵問題就讓對方安靜，代表你問到了他不能回答的地方；替對方找理由，只會讓你更容易繼續參與。"
+        ],
+        "act": [
+          "具體追問：「第一期帳單來了嗎？月租是誰繳的？」比接受口頭保證更可靠。",
+          "對方答不出來就停手：不要前往簽約，保留對話並撥打 165 查證。"
+        ],
+        "tactics": [
+          "社會認同"
+        ],
+        "talk": {
+          "items": [
+            {
+              "name": "陌生帳號，自稱跆拳社學長",
+              "via": "LINE",
+              "text": "同學你好，我是跆拳社的，阿凱說你在考慮學生專案。我上個月辦了三個門號，現金當場拿，過程很順利。"
+            },
+            {
+              "who": "sys",
+              "name": "附件",
+              "text": "一雙全新球鞋和三張 SIM 卡的合照"
+            },
+            {
+              "who": "you",
+              "name": "你",
+              "text": "學長，那你第一期帳單來了嗎？月租是誰繳的？"
+            },
+            {
+              "who": "sys",
+              "name": "狀態",
+              "text": "已讀。一分鐘、三分鐘、十分鐘過去，學長仍未回覆。"
+            },
+            {
+              "name": "阿凱",
+              "via": "LINE",
+              "text": "學長在練習啦！帳單那種小事你問那麼細幹嘛，走啦走啦，店家還在等我們。"
+            }
+          ],
+          "marks": [
+            "過程很順利",
+            "學長仍未回覆",
+            "帳單那種小事你問那麼細幹嘛"
+          ]
+        }
+      },
+      {
+        "id": "3-3",
+        "unit": 3,
+        "title": "門市的現場壓力",
+        "scene": "車站前的通訊行外，一個穿黑外套的男子靠著機車滑手機。店裡的櫃檯上，早就擺好「學生優惠專案」、一支未拆封的手機和簽名板。",
+        "warn": [
+          "資料已填妥、筆也遞到面前、門口還有人等候，這些現場安排都在逼你當場簽名。",
+          "有第三人在現場等著收機，代表你只是流程裡的名義申辦人；證件一經掃描存檔，後續的合約責任都會回到你身上。"
+        ],
+        "act": [
+          "把筆放下：「不好意思，合約我要帶回家看過再說。」只拿方案 DM，今天不簽任何東西。",
+          "用自己查到的號碼，打電信公司官方客服查證這個門市和專案；或和家長討論、撥打 165 確認後再決定。"
+        ],
+        "tactics": [
+          "現場壓力",
+          "證件蒐集"
+        ],
+        "talk": {
+          "items": [
+            {
+              "name": "阿凱",
+              "via": "現場，壓低聲音",
+              "text": "那個就是收機的，他等一下跟我們一起進去，你不用跟他講話。"
+            },
+            {
+              "name": "店員",
+              "via": "現場，把筆遞過來",
+              "text": "同學，資料都幫你打好了，簽名就好。"
+            },
+            {
+              "name": "店員",
+              "via": "現場",
+              "text": "學生專案要雙證件喔，身分證加健保卡，我這邊掃描存檔。"
+            }
+          ],
+          "marks": [
+            "那個就是收機的",
+            "資料都幫你打好了",
+            "掃描存檔"
+          ]
+        }
+      },
+      {
+        "id": "3-4",
+        "unit": 3,
+        "title": "合約條款與帳單",
+        "scene": "合約印出來了，你的手指停在第三頁：綁約 36 個月、月租 1,399 元、提前解約違約金最高 12,000 元。簽完約，新手機被黑外套男子拿走，他數了五張千元鈔就騎車離開，沒留下聯絡方式；阿凱又勸你多辦兩門。一個月後，三個門號的第一期帳單合計 4,597 元寄到家裡，答應「每個月會匯月租」的阿凱已經三週沒有回覆。",
+        "warn": [
+          "「後面制式條款不用看」是現場最常見的話術。當天拿到五千元，背上的卻是五萬多元的合約。",
+          "手機交給第三人、合約留在自己名下，是門號詐騙的核心結構；「月租我們會匯給你」的承諾，通常在第一期帳單之前就消失。"
+        ],
+        "act": [
+          "把總成本算完再決定：五千換五萬多的債，這份合約不簽；也可以拍下條款，帶回家給家人看過。",
+          "已經簽約的人，自己墊繳不會解除合約；帶著合約和對話紀錄到電信門市說明，並報案。"
+        ],
+        "tactics": [],
+        "viz": [
+          {
+            "type": "compare",
+            "title": "當天拿到的，和背上的",
+            "items": [
+              {
+                "label": "當天拿到的現金",
+                "value": "5,000 元",
+                "ratio": 0.1,
+                "tone": "ok"
+              },
+              {
+                "label": "合約：月租 1,399 元 × 36 個月",
+                "value": "五萬多元",
+                "ratio": 1,
+                "tone": "bad"
+              }
+            ],
+            "note": "另有提前解約違約金最高 12,000 元。長條長度依金額比例繪製。"
+          }
+        ],
+        "talk": {
+          "items": [
+            {
+              "name": "店員",
+              "via": "現場，把筆推過來",
+              "text": "簽這裡跟這裡就好，後面制式條款不用看啦。"
+            }
+          ],
+          "marks": [
+            "後面制式條款不用看"
+          ]
+        }
+      },
+      {
+        "id": "3-5",
+        "unit": 3,
+        "title": "門號被查核時",
+        "scene": "又過了兩個月，你收到警方的聯繫通知：業者與警方正在查核門號或申辦資料是否遭冒用。SIM 卡雖然還在你手中，先前交付的資料與簽署的合約仍需釐清。你先透過自行查到的派出所官方電話，核對這個通知。",
+        "warn": [
+          "門號、分期、月租與違約金登記在你的名下，後續催繳、停話、違約紀錄與債務責任都會回到你身上，也涉及民事與信用風險。",
+          "若門號被用於詐騙或發送簡訊，申辦人可能被列為關係人接受調查；否認之後，就失去用證據證明自己被利用的機會。"
+        ],
+        "act": [
+          "遇到「辦門號換現金」的邀請直接拒絕，向電信業者官方客服（自行查詢號碼）或 165 查證。",
+          "接到查核通知時，完整說明，並提供合約、對話紀錄與當天拍的照片。",
+          "帶著身分證與合約到電信門市說明、申請爭議處理；到警局報案並取得報案三聯單。"
+        ],
+        "tactics": []
+      },
+      {
+        "id": "4-1",
+        "unit": 4,
+        "title": "代收現金的跑腿費",
+        "scene": "晚上九點半，你下課後站在補習班門口，電競社隊友小宇打來。",
+        "warn": [
+          "路邊交收現金、明顯偏高的跑腿費，加上當晚完成的急迫要求，都是高風險訊號。",
+          "「工作室」「代儲」「大家都這樣」等說法，是在合理化不尋常的交易；用「只做一次」說服自己，會讓你開始涉入高風險流程。"
+        ],
+        "act": [
+          "來路不明的現金不碰。正常的交易不會怕留紀錄。",
+          "高額現金面交與代收都不合理：不要前往，也不要碰錢。",
+          "發現自己開始用「只是」「而已」降低風險時，就要立刻停下來。"
+        ],
+        "tactics": [
+          "高薪誘惑",
+          "自我合理化"
+        ],
+        "videos": [
+          {
+            "src": "v5-04.jpg",
+            "cap": "影片 5《兼職淪為詐騙共犯？》：「徵助理 免經驗 學生佳 日領薪資」",
+            "w": 800,
+            "h": 450
+          },
+          {
+            "src": "v5-13.jpg",
+            "cap": "影片 5《兼職淪為詐騙共犯？》：「就先做吧」",
+            "w": 800,
+            "h": 450
+          }
+        ],
+        "talk": {
+          "items": [
+            {
+              "name": "小宇",
+              "via": "語音",
+              "text": "我帳號賣掉了，三萬！但買家說他們工作室「只走現金」，晚上九點半在中山站二號出口交收。我被我媽禁足出不了門，你幫我跑一趟，跑腿費兩千直接從裡面抽！"
+            },
+            {
+              "name": "小宇",
+              "via": "語音",
+              "text": "買家是專門做代儲的工作室，現金交易是他們的日常好嗎……你只是幫我「拿」一下東西，又不是叫你做壞事。"
+            }
+          ],
+          "marks": [
+            "只走現金",
+            "在中山站二號出口交收",
+            "跑腿費兩千",
+            "代儲的工作室",
+            "又不是叫你做壞事"
+          ]
+        }
+      },
+      {
+        "id": "4-2",
+        "unit": 4,
+        "title": "裁切截圖與巷口交收",
+        "scene": "小宇傳來一張成交畫面，四邊都被裁掉。九點二十八分，在中山站二號出口旁的窄巷，一個戴黑色鴨舌帽的男人把一個厚得不自然的牛皮紙袋塞給你，前後不到十秒，一個字都沒說。你想當場清點，他回頭逼近。",
+        "warn": [
+          "被裁切的截圖，平台名稱、網址與完整時間都無法確認；給你看什麼、不給你看什麼，都是對方決定的。",
+          "地點偏僻、交收只有十秒、對方全程不交談，每一項都要提高警覺；不讓你清點或確認款項，是在阻止你停下來判斷。"
+        ],
+        "act": [
+          "四邊裁掉的截圖沒辦法驗證，不要去。",
+          "已經到了現場：不要帶走現金，紙袋放回原地，掉頭就走；走到明亮處，打給可信任的大人或 165。"
+        ],
+        "tactics": [
+          "假截圖證明"
+        ],
+        "viz": [
+          {
+            "type": "table",
+            "title": "被裁切的成交畫面",
+            "head": [
+              "看得到",
+              "看不到"
+            ],
+            "rows": [
+              [
+                "買家暱稱：收帳號-阿豪\n成交金額：NT$30,000\n紅字：23:40 前未交付視同棄單",
+                "平台名稱、網址、完整時間\n（圖片四邊都被裁掉）"
+              ]
+            ]
+          }
+        ],
+        "talk": {
+          "items": [
+            {
+              "name": "黑帽男",
+              "via": "現場",
+              "text": "這裡不是講話的地方。拿了就走，不要讓我說第二次。"
+            }
+          ],
+          "marks": [
+            "拿了就走"
+          ]
+        }
+      },
+      {
+        "id": "4-3",
+        "unit": 4,
+        "title": "稱讚與兼職邀請",
+        "scene": "深夜十一點，一個頭像是重機的陌生帳號加你好友。",
+        "warn": [
+          "完成一次任務後，立刻受到大量稱讚並被邀請兼職，是詐騙集團招募車手的常見手法。",
+          "輕鬆、日領、高報酬的說法，會讓你忽略工作的風險；一旦開始把它當成工作機會來評估，就容易忘了它可能是陷阱。"
+        ],
+        "act": [
+          "陌生工作室高薪招募、現金日領高度可疑：封鎖並保留對話。",
+          "先截圖，拿去問老師、家人或 165；遇到來路不明的邀約，先找信得過的大人商量，不要急著答應。",
+          "先確認工作內容、報酬來源與責任歸屬是否合理。"
+        ],
+        "tactics": [
+          "高薪誘惑"
+        ],
+        "videos": [
+          {
+            "src": "v5-07.jpg",
+            "cap": "影片 5《兼職淪為詐騙共犯？》：「先幫我註冊帳號」",
+            "w": 800,
+            "h": 450
+          },
+          {
+            "src": "v5-10.jpg",
+            "cap": "影片 5《兼職淪為詐騙共犯？》：「工作那麼難找」",
+            "w": 800,
+            "h": 450
+          }
+        ],
+        "talk": {
+          "items": [
+            {
+              "name": "陌生帳號",
+              "via": "LINE",
+              "text": "黑帽回報，點交完成。學生仔，有天分。我們工作室長期缺課後兼職：跑腿、顧點、剪短影音都有缺，日領一千五起跳。要不要加減賺？"
+            }
+          ],
+          "marks": [
+            "有天分",
+            "日領一千五起跳"
+          ]
+        }
+      },
+      {
+        "id": "4-4",
+        "unit": 4,
+        "title": "「市場調查」與把風",
+        "scene": "你問要做什麼，K哥丟來一個超商定位。",
+        "warn": [
+          "回報警察與保全動向，就是替犯罪流程「把風」。",
+          "先安排看似無害的小任務，讓你逐漸習慣聽從指示，是招募新人的常見手法。",
+          "看似旁觀的小任務，其實已經是犯罪流程的一環；拿了第一筆錢之後，要收手會比你想的難很多。"
+        ],
+        "act": [
+          "重新檢視整個流程，想清楚這些任務最後是在幫誰完成什麼事。",
+          "不接任務，刪除好友並保留對話紀錄。"
+        ],
+        "tactics": [
+          "低門檻試用"
+        ],
+        "videos": [
+          {
+            "src": "v5-28.jpg",
+            "cap": "影片 5《兼職淪為詐騙共犯？》：「協助代繳信用卡費用 薪資：2000元」",
+            "w": 800,
+            "h": 450
+          },
+          {
+            "src": "v5-31.jpg",
+            "cap": "影片 5《兼職淪為詐騙共犯？》：「看到你接任務了 就照步驟完成」",
+            "w": 800,
+            "h": 450
+          }
+        ],
+        "talk": {
+          "items": [
+            {
+              "name": "K哥",
+              "via": "LINE",
+              "text": "都有不碰錢的缺啦。你去這間門口的 ATM 拍一下排隊狀況，順便回報有沒有警察或保全經過。五分鐘，五百塊，就當幫我們做「市場調查」。"
+            }
+          ],
+          "marks": [
+            "回報有沒有警察或保全經過",
+            "五分鐘，五百塊"
+          ]
+        }
+      },
+      {
+        "id": "4-5",
+        "unit": 4,
+        "title": "款項進入自己的帳戶",
+        "scene": "K哥說他們做遊戲幣和虛擬幣買賣，接著傳來一張流程圖。",
+        "warn": [
+          "他人的款項先進入你的帳戶，再由你提領轉交，正是車手常被要求執行的流程。",
+          "「先跑一筆小額的」是設計好的，目的是讓你跨出第一步；金額變小，性質沒有改變。",
+          "打工兼職卻要身分證和提款卡照片，就是在蒐集你的證件；一般工作申請不會要求提款卡照片。"
+        ],
+        "act": [
+          "這個流程就是車手：封鎖並檢舉，或把流程圖傳給 165 判斷。",
+          "不讓不明款項進入帳戶，也不代為提領。",
+          "證件一張都不傳；截圖保留對方的要求，撥打 165 或聯絡銀行官方客服。"
+        ],
+        "tactics": [
+          "車手招募",
+          "證件蒐集"
+        ],
+        "videos": [
+          {
+            "src": "v5-37.jpg",
+            "cap": "影片 5《兼職淪為詐騙共犯？》：「而且都拿卡片跟帳單了」",
+            "w": 800,
+            "h": 450
+          },
+          {
+            "src": "v5-43.jpg",
+            "cap": "影片 5《兼職淪為詐騙共犯？》：「原來10萬有那麼多 趕緊去繳錢吧」",
+            "w": 800,
+            "h": 450
+          }
+        ],
+        "viz": [
+          {
+            "type": "flow",
+            "title": "他人的錢，經過你的帳戶",
+            "steps": [
+              "客戶款項先匯進你的帳戶",
+              "你到 ATM 領出來",
+              "交給專員，每一筆抽 3%"
+            ],
+            "result": "這正是車手被要求做的事"
+          }
+        ],
+        "talk": {
+          "items": [
+            {
+              "name": "K哥",
+              "via": "LINE",
+              "text": "平台會卡學生金流，所以客戶款項先匯進你的帳戶，你去 ATM 領出來交給專員。每一筆抽 3%，十萬就是三千，一個晚上跑個兩三筆，自己算。"
+            },
+            {
+              "name": "K哥",
+              "via": "你說怕出事之後",
+              "text": "謹慎是好事，我欣賞。先跑一筆兩萬的小案子，抽六百。"
+            },
+            {
+              "name": "工作室-財務",
+              "via": "傳來「兼職人員建檔表」",
+              "text": "要撥款給你，財務需要：身分證正反面、學生證，加提款卡正面照。十分鐘內傳齊，明天第一筆就排你。"
+            }
+          ],
+          "marks": [
+            "客戶款項先匯進你的帳戶",
+            "先跑一筆兩萬的小案子",
+            "身分證正反面、學生證，加提款卡正面照",
+            "十分鐘內傳齊"
+          ]
+        }
+      },
+      {
+        "id": "4-6",
+        "unit": 4,
+        "title": "說詞表與恐嚇",
+        "scene": "隔天下午四點半，你站在超商的 ATM 前。只要按下「提款」，就會實際參與這筆不明款項的流轉。",
+        "warn": [
+          "帳戶突然收到大筆不明款項時，先不要動用；提領會進一步提高金流與法律風險。",
+          "連應付銀行和警察的台詞都幫你準備好，代表這件事本身就是犯罪。",
+          "拿家人的安全來威脅，就是要嚇到你不敢求助。"
+        ],
+        "act": [
+          "收到不明款項時不要提領：退卡、保留通知，聯絡銀行、警方或 165。",
+          "不背說詞，帶著現金和對話紀錄，直接前往警局或撥打 165。",
+          "被恐嚇時保留語音、不再回覆，不要私下談判。"
+        ],
+        "tactics": [
+          "恐嚇服從"
+        ],
+        "videos": [
+          {
+            "src": "v5-55.jpg",
+            "cap": "影片 5《兼職淪為詐騙共犯？》：「先生這麼晚領那麼多錢要幹嘛」",
+            "w": 800,
+            "h": 450
+          }
+        ],
+        "talk": {
+          "items": [
+            {
+              "who": "sys",
+              "name": "銀行通知",
+              "text": "您的帳戶轉入 NT$100,000"
+            },
+            {
+              "name": "K哥",
+              "via": "LINE，領出之後",
+              "text": "帶著現金到二二八公園靠公園路的廁所，交給穿灰色連帽的專員。"
+            },
+            {
+              "name": "K哥",
+              "via": "傳來「說詞表」",
+              "text": "如果銀行打來，或警察攔查，統一說詞是「買社團比賽用的電腦」。背起來。"
+            },
+            {
+              "name": "K哥",
+              "via": "語音，你想退出時",
+              "text": "監視器拍到的是你，領錢用的是你的卡，建檔的是你的身分證。住址我們也有。不想家人被「拜訪」的話，把事情做完。"
+            }
+          ],
+          "marks": [
+            "您的帳戶轉入 NT$100,000",
+            "統一說詞",
+            "住址我們也有"
+          ]
+        }
+      },
+      {
+        "id": "4-7",
+        "unit": 4,
+        "title": "未滿18歲也會被依法處理",
+        "scene": "如果在恐嚇下繼續照做，接下來的一整週，你戴著口罩和鴨舌帽，每天換不同路線的 ATM。第一次領錢時手抖到按錯密碼，第五次已經面不改色。遊戲的結局說明提醒：持續提領、轉交或協助不明款項，可能被認定涉入詐欺或洗錢流程，並衍生民事求償。",
+        "law": "提領、轉交與把風都是詐欺或洗錢流程的一環。12歲以上未滿18歲者為少年，觸犯刑罰法律時由少年法院依《少年事件處理法》處理，部分案件會移送檢察官，例如所犯為最輕本刑5年以上有期徒刑之罪（第27條）；前案紀錄須符合第83條之1所定期間或條件才會塗銷。行為時已滿18歲者依一般刑事程序處理，被害人也可依民事程序請求賠償。",
+        "lawBasis": "法規依據：《少年事件處理法》第2、3、27條及第83條之1。",
+        "warn": [
+          "從發抖到麻木，代表你已經逐漸習慣高風險行為，不是風險變低了。"
+        ],
+        "act": [
+          "立即停止提款，前往警局自首或撥打 165 求助。",
+          "逃避、刪除紀錄或失聯，只會讓後續更難釐清。"
+        ],
+        "tactics": [],
+        "videos": [
+          {
+            "src": "v5-58.jpg",
+            "cap": "影片 5《兼職淪為詐騙共犯？》：事情發生之後",
+            "w": 800,
+            "h": 450
+          }
+        ],
+        "viz": [
+          {
+            "type": "table",
+            "title": "依行為時的年齡處理",
+            "head": [
+              "年齡",
+              "處理方式"
+            ],
+            "rowHead": true,
+            "rows": [
+              [
+                "12歲以上\n未滿18歲",
+                "少年：由少年法院依《少年事件處理法》處理，部分案件會移送檢察官（第27條）"
+              ],
+              [
+                "已滿18歲",
+                "依一般刑事程序處理"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "5-1",
+        "unit": 5,
+        "title": "先停下來",
+        "scene": "四條主線都出現倒數計時、現場催促或恐嚇：店員把筆遞到面前，K哥甚至拿家人的安全威脅。遊戲裡，這些時刻都會出現倒數條，有些要長按按鈕才能停下來。",
+        "warnLabel": "重點",
+        "warn": [
+          "越急迫的要求，越要停止操作，先花時間查證。",
+          "在現場被催促時，你可以把合約帶回審閱，直接離開現場。",
+          "遇到恐嚇，保留證據，立即向警方或 165 求助。"
+        ],
+        "act": [
+          "對方越急，越要停止操作：不點連結，不提供帳號、密碼、驗證碼、證件與提款卡，也不依對方指示轉帳或匯款。"
+        ],
+        "tactics": [
+          "時間壓迫",
+          "現場壓力",
+          "恐嚇服從"
+        ],
+        "videos": [
+          {
+            "src": "v1-52.jpg",
+            "cap": "影片 1《假網購真詐騙！》：「網購慎選官方通路……一律提高警覺並查證」",
+            "w": 800,
+            "h": 450
+          },
+          {
+            "src": "v2-43.jpg",
+            "cap": "影片 2《好心「幫忙投票」帳號恐被盜！》：「任何社群通訊軟體連動登入、填寫個資 一律提高警覺並查證」",
+            "w": 800,
+            "h": 450
+          }
+        ],
+        "viz": [
+          {
+            "type": "table",
+            "title": "四條主線裡的倒數與催促",
+            "head": [
+              "對方的話",
+              "出自"
+            ],
+            "rowHead": true,
+            "rows": [
+              [
+                "「今晚十一點前」",
+                "阿杰（單元一）"
+              ],
+              [
+                "「60 秒內未完成驗證」",
+                "仿冒驗證頁（單元一）"
+              ],
+              [
+                "「給你兩分鐘」",
+                "K哥（單元二）"
+              ],
+              [
+                "「拿了就走」",
+                "巷口黑帽男（單元四）"
+              ]
+            ]
+          },
+          {
+            "type": "terms",
+            "title": "防詐 3C",
+            "highlight": [
+              0
+            ],
+            "items": [
+              [
+                "冷靜",
+                "遇到急迫要求時，先停下來確認情況。"
+              ],
+              [
+                "查證",
+                "自行尋找官方 App、官方網站，或撥打 165 查證。"
+              ],
+              [
+                "求助",
+                "可向家人、老師、警察或 165 尋求協助。"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "5-2",
+        "unit": 5,
+        "title": "查證與求助",
+        "scene": "遊戲畫面右上角一直有「165 查證」按鈕。按下後會先問：「撥打 165 反詐騙專線？」並說明：165 是警政署的反詐騙諮詢專線，撥打之後，你會把目前的狀況告訴專線人員，停下眼前的流程，並保留對話紀錄。",
+        "warnLabel": "重點",
+        "warn": [
+          "不使用對方提供的連結、電話或客服帳號，自行向官方商店、官方網站或官方客服查證。",
+          "可撥打 165 反詐騙諮詢專線，或自行輸入網址到 165 全民防騙網查詢；涉及匯款、帳戶或提款時，聯絡銀行官方客服，或直接到派出所處理。"
+        ],
+        "act": [
+          "拒絕時不必說明理由；先截圖保留紀錄再封鎖，並告訴家人或師長。"
+        ],
+        "tactics": [],
+        "videos": [
+          {
+            "src": "v2-49.jpg",
+            "cap": "影片 2《好心「幫忙投票」帳號恐被盜！》：「遇疑似詐騙，請撥打 165 反詐騙專線」",
+            "w": 800,
+            "h": 450
+          },
+          {
+            "src": "v3-37.jpg",
+            "cap": "影片 3《點了就破產？！》：「多一分求證，少一分損失」",
+            "w": 800,
+            "h": 450
+          },
+          {
+            "src": "v1-58.jpg",
+            "cap": "影片 1《假網購真詐騙！》：片尾提醒撥打 165",
+            "w": 800,
+            "h": 450
+          }
+        ],
+        "viz": [
+          {
+            "type": "terms",
+            "title": "防詐 3C",
+            "highlight": [
+              1,
+              2
+            ],
+            "items": [
+              [
+                "冷靜",
+                "遇到急迫要求時，先停下來確認情況。"
+              ],
+              [
+                "查證",
+                "自行尋找官方 App、官方網站，或撥打 165 查證。"
+              ],
+              [
+                "求助",
+                "可向家人、老師、警察或 165 尋求協助。"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "5-3",
+        "unit": 5,
+        "title": "已經匯款或交出資料時",
+        "scene": "在遊戲裡，如果局面已經造成風險或損失，會出現三個補救步驟：「局面已經造成風險或損失，但現在求助仍然來得及。」第一步，立即停止後續操作，不再回覆或移轉任何資料、帳戶或款項；第二步，保存對話、帳號、時間、交易或合約紀錄，不自行刪除；第三步，聯絡銀行、平台或電信業者的官方客服處理，並向警方或 165 報案。",
+        "warnLabel": "重點",
+        "warn": [
+          "逃避不會讓交易紀錄消失；刪除對話，反而會少掉對自己有利的說明材料。",
+          "越晚求助，能保留的說明空間越少。"
+        ],
+        "act": [
+          "立即撥打 165 並聯繫銀行，保留單據、對話紀錄與勒索訊息。",
+          "向家人、師長說明，不因害怕而躲藏或繼續配合。"
+        ],
+        "tactics": [],
+        "videos": [
+          {
+            "src": "v3-25.jpg",
+            "cap": "影片 3《點了就破產？！》：「該不會是遇到詐騙了」",
+            "w": 800,
+            "h": 450
+          },
+          {
+            "src": "v4-58.jpg",
+            "cap": "影片 4《「保證獲利」就是詐騙！》：出金時出現「帳戶異常」",
+            "w": 800,
+            "h": 450
+          }
+        ]
+      },
+      {
+        "id": "5-4",
+        "unit": 5,
+        "title": "詐騙手法總整理",
+        "scene": "遊戲畫面上方的「手法圖鑑」可以隨時打開，15 種常見詐騙手法都能直接查看，每一種都寫著「怎麼運作」「怎麼破解」和一則常見案例；劇情裡遇到過的手法會另外標記。下面每種手法各附一句辨識方式。",
+        "warnLabel": "15 種手法與辨識方式",
+        "tacticList": [
+          [
+            "情感勒索",
+            "利用交情、哭訴或「只有你能救我」等說法迫使你答應。",
+            "1-1、2-4"
+          ],
+          [
+            "假截圖證明",
+            "利用修改或裁切過的截圖，使你相信交易真實。",
+            "1-2、4-2"
+          ],
+          [
+            "社會認同",
+            "以「大家都在做」「學長也有辦」降低你的戒心。",
+            "1-2、3-2"
+          ],
+          [
+            "低門檻試用",
+            "先安排看似無害的小任務，使你逐漸習慣依照指示行動。",
+            "4-4"
+          ],
+          [
+            "小額測試",
+            "先提供小額款項建立信任，再要求你進一步配合。",
+            "2-3"
+          ],
+          [
+            "高薪誘惑",
+            "以輕鬆、日領與高報酬吸引你，使你忽略工作風險。",
+            "4-1、4-3"
+          ],
+          [
+            "車手招募",
+            "要求款項先進入你的帳戶，再由你到 ATM 提領轉交。",
+            "4-5"
+          ],
+          [
+            "人頭帳戶",
+            "以租金換取你的存摺、提款卡與密碼。",
+            "2-1"
+          ],
+          [
+            "辦門號換現金",
+            "要求你以自己的名義申辦門號，再收走手機。",
+            "3-1"
+          ],
+          [
+            "釣魚連結",
+            "仿冒官方網站，誘使你輸入帳號密碼與驗證碼。",
+            "1-3、1-4"
+          ],
+          [
+            "證件蒐集",
+            "以建檔或驗證為由，要求拍攝身分證、學生證或提款卡。",
+            "2-2、3-3、4-5"
+          ],
+          [
+            "時間壓迫",
+            "利用倒數計時或限時要求，壓縮你思考與查證的時間。",
+            "1-1、1-4、2-4、5-1"
+          ],
+          [
+            "現場壓力",
+            "將你約到現場，再利用店員、排隊或人情壓力要求當場簽約。",
+            "3-3、5-1"
+          ],
+          [
+            "恐嚇服從",
+            "以住址、家人安全或暴力暗示迫使你服從。",
+            "4-6、5-1"
+          ],
+          [
+            "自我合理化",
+            "使你以「只做一次」「只是幫忙」說服自己繼續參與。",
+            "4-1"
+          ]
+        ],
+        "act": [
+          "遇到可疑電話、簡訊、交易連結、帳戶或門號要求時，先運用防詐 3C：冷靜、查證、求助。"
+        ],
+        "tactics": []
+      }
+    ]
+  });
+  /* VIDEO_SLIDES_END */
+
   let player = null;
   let currentIndex = 0;
   let assignment = null;
@@ -101,6 +1892,12 @@
   let apiScript = null;
   let playerLoadTimer = null;
   let playerAttempt = 0;
+  let slideIndex = 0;
+  let slidesOpen = false;
+  let slidesClosed = false;
+  const SLIDE_IMAGE_DIR = 'video-slides/';
+  // 頁首色塊的單元色：說明頁、單元一至五。顏色只用來辨識單元。
+  const SLIDE_UNIT_COLORS = ['#111827', '#1e3a8a', '#115e59', '#92400e', '#6b21a8', '#374151'];
 
   // 全螢幕：只放大畫面，不開放 YouTube 控制列，播放進度仍然只能由影片自己走完。
   // iPhone Safari 沒有元素層級的 Fullscreen API，改用覆蓋整個視窗的備援樣式。
@@ -171,18 +1968,256 @@
       step.classList.toggle('current', index === currentIndex && currentIndex < VIDEO_INTERVENTION_CORE.videos.length);
     });
   }
+
+  // ── 自學簡報 ──
+  // 只在五支影片都播完後出現（finishIntervention）。研究人員宣布介入時段結束時，學生按「結束閱讀」並確認，
+  // 這支手機就不再顯示簡報（進度存在本機）。簡報只有閱讀內容，不提供選擇、分支或即時回饋。
+  function escapeHtml(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[ch]);
+  }
+  function slideUnit(page) { return VIDEO_SLIDES.units[page.unit]; }
+  function slideListHtml(items) { return `<ul>${items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`; }
+  function slideFigureHtml(fig) {
+    const src = SLIDE_IMAGE_DIR + fig.src;
+    const size = fig.w && fig.h ? ` width="${fig.w}" height="${fig.h}"` : '';
+    return `<figure class="slide-fig"><img class="zoomable" src="${escapeHtml(src)}" alt="${escapeHtml(fig.cap)}"${size} loading="lazy" decoding="async" tabindex="0"><figcaption>${escapeHtml(fig.cap)}</figcaption></figure>`;
+  }
+  function slideGalleryHtml(figs, label) {
+    if (!figs || !figs.length) return '';
+    const hint = figs.length > 1 ? `<p class="gallery-hint">共 ${figs.length} 張，左右滑動查看；點一下可放大</p>` : '<p class="gallery-hint">點一下可放大</p>';
+    return `<section class="slide-videos" aria-label="${escapeHtml(label)}"><h3>${escapeHtml(label)}</h3>${hint}<div class="slide-gallery">${figs.map(slideFigureHtml).join('')}</div></section>`;
+  }
+  // ── 對話節錄與圖表：全部以文字排版呈現（表格、編號、箭頭、細分割線），不用卡片、圖示或色塊 ──
+  function escapeRegExp(value) { return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function highlightMarks(text, marks) {
+    const escaped = escapeHtml(text);
+    if (!marks || !marks.length) return escaped;
+    const pattern = new RegExp([...marks].sort((a, b) => b.length - a.length).map(mark => escapeRegExp(escapeHtml(mark))).join('|'), 'g');
+    return escaped.replace(pattern, match => `<span class="hl">${match}</span>`);
+  }
+  function slideTalkHtml(talk) {
+    if (!talk || !talk.items || !talk.items.length) return '';
+    const messages = talk.items.map(item => {
+      const kind = item.who === 'you' || item.who === 'sys' || item.who === 'alert' ? ` ${item.who}` : '';
+      const via = item.via ? `<span>${escapeHtml(item.via)}</span>` : '';
+      return `<div class="talk-msg${kind}"><p class="talk-who">${escapeHtml(item.name)}${via}</p><p class="talk-text">${highlightMarks(item.text, talk.marks)}</p></div>`;
+    }).join('');
+    const legend = talk.marks && talk.marks.length ? '<p class="talk-legend"><span class="hl">紅色底色</span>標出這段對話裡的警訊。</p>' : '';
+    return `<div class="talk">${messages}</div>${legend}`;
+  }
+  function vizCell(value) { return escapeHtml(value).replace(/\n/g, '<br>'); }
+  function renderViz(spec) {
+    const title = spec.title ? `<p class="viz-title">${escapeHtml(spec.title)}</p>` : '';
+    switch (spec.type) {
+      case 'table': {
+        const rowHead = spec.rowHead !== undefined ? spec.rowHead : !spec.head;
+        const narrow = column => (spec.narrowLast && column === spec.head.length - 1 ? ' class="nw"' : '');
+        const head = spec.head ? `<thead><tr>${spec.head.map((cell, column) => `<th scope="col"${narrow(column)}>${vizCell(cell)}</th>`).join('')}</tr></thead>` : '';
+        const rows = spec.rows.map((row, index) => {
+          const bad = (spec.bad || []).includes(index);
+          return `<tr>${row.map((cell, column) => {
+            if (column === 0 && rowHead) {
+              const unitColor = spec.rowUnits ? SLIDE_UNIT_COLORS[spec.rowUnits[index]] : '';
+              return unitColor ? `<th scope="row" class="unit" style="background:${unitColor}">${vizCell(cell)}</th>` : `<th scope="row">${vizCell(cell)}</th>`;
+            }
+            const classes = [bad && column === row.length - 1 ? 'bad' : '', spec.narrowLast && column === row.length - 1 ? 'nw' : ''].filter(Boolean).join(' ');
+            return `<td${classes ? ` class="${classes}"` : ''}>${vizCell(cell)}</td>`;
+          }).join('')}</tr>`;
+        }).join('');
+        return `<div class="viz">${title}<table class="viz-table">${head}<tbody>${rows}</tbody></table></div>`;
+      }
+      case 'flow': {
+        const steps = spec.steps.map((step, index) => `<li><span class="n">${index + 1}</span>${escapeHtml(step)}</li><li class="arrow" aria-hidden="true">↓</li>`).join('');
+        return `<div class="viz">${title}<ol class="viz-flow">${steps}<li class="result"><span class="n">結果</span>${escapeHtml(spec.result)}</li></ol></div>`;
+      }
+      case 'ladder': {
+        const steps = spec.items.map((item, index) => `<li class="s${Math.min(index + 1, 5)}" style="--i:${index}"><span class="n">${index + 1}</span>${escapeHtml(item)}</li>`).join('');
+        return `<div class="viz">${title}<ol class="viz-ladder">${steps}<li class="result" style="--i:${spec.items.length}">→ ${escapeHtml(spec.end)}</li></ol></div>`;
+      }
+      case 'compare': {
+        const rows = spec.items.map(item => `<div class="cmp"><div class="cmp-head"><span>${escapeHtml(item.label)}</span><b>${escapeHtml(item.value)}</b></div><div class="cmp-bar${item.tone === 'bad' ? ' bad' : ''}" style="width:${Math.max(2, Math.round(item.ratio * 100))}%"></div></div>`).join('');
+        return `<div class="viz">${title}${rows}${spec.note ? `<p class="viz-note">${escapeHtml(spec.note)}</p>` : ''}</div>`;
+      }
+      case 'figures':
+        return `<div class="viz">${title}<div class="viz-figures">${spec.items.map(item => `<div><strong>${escapeHtml(item.value)}</strong><span>${escapeHtml(item.label)}</span></div>`).join('')}</div>${spec.cite ? `<p class="viz-note">${escapeHtml(spec.cite)}</p>` : ''}</div>`;
+      case 'terms': {
+        const on = spec.highlight || [];
+        return `<div class="viz">${title}<dl class="viz-terms">${spec.items.map(([term, text], index) => `<div${on.includes(index) ? ' class="on"' : ''}><dt>${escapeHtml(term)}</dt><dd>${escapeHtml(text)}</dd></div>`).join('')}</dl></div>`;
+      }
+      default:
+        return '';
+    }
+  }
+  function slideVizHtml(page) {
+    if (!page.viz || !page.viz.length) return '';
+    return `<section class="slide-viz" aria-label="圖表"><h3>圖表<small>依遊戲內容整理</small></h3>${page.viz.map(renderViz).join('')}</section>`;
+  }
+  function renderSlideHtml(index) {
+    const page = VIDEO_SLIDES.pages[index];
+    const unit = slideUnit(page);
+    const kicker = page.unit === 0 ? '影片組自學簡報' : `${unit.title}　${page.id}`;
+    let html = `<header class="slide-head" style="--unit:${SLIDE_UNIT_COLORS[page.unit]}"><p class="slide-kicker">${escapeHtml(kicker)}</p><h2>${escapeHtml(page.title)}</h2></header>`;
+    if (page.unit === 0) {
+      html += `<section class="slide-intro"><p class="slide-lead">${escapeHtml(page.lead)}</p><ol class="slide-steps">${page.items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ol></section>`;
+      html += slideVizHtml(page);
+      html += slideGalleryHtml(page.videos, '剛才看過的五支影片');
+    } else {
+      html += `<section class="slide-block scene"><h3>${escapeHtml(page.sceneLabel || '遊戲情境')}</h3><p>${escapeHtml(page.scene)}</p>${slideTalkHtml(page.talk)}</section>`;
+      html += slideVizHtml(page);
+      if (page.law) html += `<section class="slide-block law"><h3>重點</h3><p>${escapeHtml(page.law)}</p><p class="law-basis">${escapeHtml(page.lawBasis)}</p></section>`;
+      if (page.tacticList) {
+        html += `<section class="slide-block warn"><h3>${escapeHtml(page.warnLabel || '警訊')}</h3><dl class="tactic-list">${page.tacticList.map(([name, how, pages]) => `<div><dt>${escapeHtml(name)}</dt><dd>${escapeHtml(how)}${pages ? `<small>相關頁：${escapeHtml(pages)}</small>` : ''}</dd></div>`).join('')}</dl></section>`;
+      } else {
+        const kind = page.warnLabel === '重點' ? 'key' : 'warn';
+        html += `<section class="slide-block ${kind}"><h3>${escapeHtml(page.warnLabel || '警訊')}</h3>${slideListHtml(page.warn)}</section>`;
+      }
+      const tactics = page.tactics && page.tactics.length ? `<p class="slide-tactics">對應的詐騙手法：${page.tactics.map(escapeHtml).join('、')}</p>` : '';
+      html += `<section class="slide-block act"><h3>正確做法</h3>${slideListHtml(page.act)}${tactics}</section>`;
+      html += slideGalleryHtml(page.videos, '影片中的相關畫面');
+    }
+    if (page.source) html += `<p class="slide-source">${escapeHtml(page.source)}</p>`;
+    return html;
+  }
+  function renderSlideToc() {
+    const toc = document.getElementById('slide-toc');
+    toc.innerHTML = VIDEO_SLIDES.units.map(unit => {
+      const items = VIDEO_SLIDES.pages.map((page, index) => ({ page, index })).filter(item => item.page.unit === unit.id);
+      return `<p class="toc-unit" style="color:${SLIDE_UNIT_COLORS[unit.id]}">${escapeHtml(unit.title)}</p><ol class="toc-list">${items.map(({ page, index }) => `<li><button type="button" class="toc-jump${index === slideIndex ? ' current' : ''}" data-jump="${index}">${page.unit ? `${escapeHtml(page.id)}　` : ''}${escapeHtml(page.title)}</button></li>`).join('')}</ol>`;
+    }).join('');
+  }
+  function setSlideToc(open) {
+    const toc = document.getElementById('slide-toc');
+    if (open) renderSlideToc();
+    toc.classList.toggle('hidden', !open);
+    document.getElementById('slide-toc-toggle').setAttribute('aria-expanded', String(open));
+  }
+  function preloadSlideImages(index) {
+    const page = VIDEO_SLIDES.pages[index];
+    if (!page || typeof Image !== 'function') return;
+    [...(page.videos || [])].forEach(fig => { const image = new Image(); image.src = SLIDE_IMAGE_DIR + fig.src; });
+  }
+  function scrollToSlides() {
+    const section = document.getElementById('slides');
+    if (section && typeof section.scrollIntoView === 'function') section.scrollIntoView({ block:'start', behavior:'smooth' });
+  }
+  function showSlide(index, options = {}) {
+    if (!slidesOpen) return;
+    const total = VIDEO_SLIDES.pages.length;
+    slideIndex = Math.max(0, Math.min(total - 1, Math.floor(Number(index)) || 0));
+    const page = VIDEO_SLIDES.pages[slideIndex];
+    document.getElementById('slide-body').innerHTML = renderSlideHtml(slideIndex);
+    document.getElementById('slide-unit').textContent = page.unit ? `${slideUnit(page).short}　${page.id}` : '自學簡報';
+    document.getElementById('slide-counter').textContent = `第 ${slideIndex + 1}／${total} 頁`;
+    const fill = document.getElementById('slide-progress-fill');
+    if (fill && fill.style) { fill.style.width = `${((slideIndex + 1) / total) * 100}%`; fill.style.background = SLIDE_UNIT_COLORS[page.unit]; }
+    document.getElementById('slide-prev').disabled = slideIndex === 0;
+    document.getElementById('slide-next').disabled = slideIndex === total - 1;
+    document.getElementById('slide-last').classList.toggle('hidden', slideIndex !== total - 1);
+    if (!document.getElementById('slide-toc').classList.contains('hidden')) renderSlideToc();
+    if (options.save !== false) saveProgress({ ...(readProgress() || {}), slideIndex });
+    if (options.scroll) scrollToSlides();
+    preloadSlideImages(slideIndex + 1);
+  }
+  function setReadingLayout() {
+    const pageElement = document.getElementById('page');
+    if (pageElement) pageElement.classList.add('reading');
+  }
+  function openSlides(savedIndex) {
+    slidesOpen = true;
+    setReadingLayout();
+    document.getElementById('slides').classList.remove('hidden');
+    document.getElementById('posttest-note').classList.remove('hidden');
+    document.getElementById('slides-closed').classList.add('hidden');
+    showSlide(savedIndex || 0, { save:false });
+  }
+  function askEndReading() {
+    if (!slidesOpen) return;
+    document.getElementById('slide-confirm').classList.remove('hidden');
+    const keep = document.getElementById('slide-confirm-no');
+    if (keep && typeof keep.focus === 'function') keep.focus();
+  }
+  function hideEndReading() { document.getElementById('slide-confirm').classList.add('hidden'); }
+  function openLightbox(src, caption) {
+    const image = document.getElementById('lightbox-img');
+    image.src = src;
+    image.alt = caption || '';
+    document.getElementById('lightbox-cap').textContent = caption || '';
+    document.getElementById('lightbox').classList.remove('hidden');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.add('hidden');
+    document.getElementById('lightbox-img').src = '';
+  }
+  function showSlidesClosed() {
+    slidesOpen = false;
+    setReadingLayout();
+    slidesClosed = true;
+    document.getElementById('slide-body').innerHTML = '';
+    document.getElementById('slide-toc').innerHTML = '';
+    document.getElementById('slides').classList.add('hidden');
+    document.getElementById('posttest-note').classList.add('hidden');
+    document.getElementById('slides-closed').classList.remove('hidden');
+    document.getElementById('status').textContent = '五支影片與自學簡報均已完成。';
+  }
+  function closeSlides() {
+    hideEndReading();
+    closeLightbox();
+    saveProgress({ ...(readProgress() || {}), completed:true, currentIndex:VIDEO_INTERVENTION_CORE.videos.length, slidesClosed:true, slidesClosedAt:new Date().toISOString() });
+    showSlidesClosed();
+  }
+  function bindSlideControls() {
+    document.getElementById('slide-prev').addEventListener('click', () => showSlide(slideIndex - 1, { scroll:true }));
+    document.getElementById('slide-next').addEventListener('click', () => showSlide(slideIndex + 1, { scroll:true }));
+    document.getElementById('slide-toc-toggle').addEventListener('click', () => setSlideToc(document.getElementById('slide-toc').classList.contains('hidden')));
+    document.getElementById('slide-toc').addEventListener('click', event => {
+      const target = event && event.target && typeof event.target.closest === 'function' ? event.target.closest('[data-jump]') : null;
+      if (!target) return;
+      setSlideToc(false);
+      showSlide(Number(target.getAttribute('data-jump')), { scroll:true });
+    });
+    document.getElementById('slide-body').addEventListener('click', event => {
+      const image = event && event.target && typeof event.target.closest === 'function' ? event.target.closest('img.zoomable') : null;
+      if (image) openLightbox(image.getAttribute('src'), image.getAttribute('alt'));
+    });
+    document.getElementById('slide-body').addEventListener('keydown', event => {
+      const image = event && event.target && typeof event.target.closest === 'function' ? event.target.closest('img.zoomable') : null;
+      if (image && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); openLightbox(image.getAttribute('src'), image.getAttribute('alt')); }
+    });
+    document.getElementById('lightbox').addEventListener('click', closeLightbox);
+    document.getElementById('slide-end').addEventListener('click', askEndReading);
+    document.getElementById('slide-confirm-no').addEventListener('click', hideEndReading);
+    document.getElementById('slide-confirm-yes').addEventListener('click', closeSlides);
+    // 簡報開放期間按後測連結，也要先確認結束閱讀，避免作答後測時還能翻閱簡報。
+    document.getElementById('posttest').addEventListener('click', event => {
+      if (!slidesOpen) return;
+      if (event && typeof event.preventDefault === 'function') event.preventDefault();
+      askEndReading();
+    });
+    document.addEventListener('keydown', event => {
+      if (!slidesOpen || !event) return;
+      if (event.key === 'Escape') { closeLightbox(); hideEndReading(); setSlideToc(false); return; }
+      const overlayOpen = !document.getElementById('lightbox').classList.contains('hidden') || !document.getElementById('slide-confirm').classList.contains('hidden');
+      if (overlayOpen) return;
+      if (event.key === 'ArrowRight') showSlide(slideIndex + 1, { scroll:true });
+      if (event.key === 'ArrowLeft') showSlide(slideIndex - 1, { scroll:true });
+    });
+  }
+
   function finishIntervention() {
     exitFullscreen();
     currentIndex = VIDEO_INTERVENTION_CORE.videos.length;
-    saveProgress({ completed:true, completedAt:new Date().toISOString(), currentIndex });
+    const saved = readProgress() || {};
+    saveProgress({ ...saved, completed:true, completedAt:saved.completedAt || new Date().toISOString(), currentIndex });
     renderProgress();
     document.querySelector('.player-shell').classList.add('hidden');
     document.getElementById('start').classList.add('hidden');
     document.getElementById('retry-player').classList.add('hidden');
-    document.getElementById('status').textContent = '五支影片均已播放完成。請開啟後測並確認代碼。';
     const link = document.getElementById('posttest');
     link.href = VIDEO_INTERVENTION_CORE.buildPosttestUrl(assignment);
     link.classList.remove('hidden');
+    if (saved.slidesClosed === true) { showSlidesClosed(); return; }
+    document.getElementById('status').textContent = '五支影片均已播放完成。請接著閱讀下方的自學簡報，直到研究人員宣布介入時段結束。';
+    openSlides(saved.slideIndex);
   }
   function loadCurrentVideo() {
     renderProgress();
@@ -261,6 +2296,7 @@
       const params = new URLSearchParams(location.search);
       assignment = VIDEO_INTERVENTION_CORE.resolveAssignment(params, localStorage);
       document.getElementById('participant-code').textContent = assignment.participantCode;
+      bindSlideControls();
       const saved = readProgress();
       if (saved?.completed) { finishIntervention(); return; }
       currentIndex = Math.max(0, Math.min(4, Number(saved?.currentIndex) || 0));
